@@ -528,7 +528,15 @@ gtag('config', 'G-LZ35J3XE4D', { 'anonymize_ip': true});
   <li><a href="#consecutive_bins" id="toc-consecutive_bins" class="nav-link" data-scroll-target="#consecutive_bins">consecutive_bins</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#flowai" id="toc-flowai" class="nav-link" data-scroll-target="#flowai">flowAI</a></li>
+  <li><a href="#flowai" id="toc-flowai" class="nav-link" data-scroll-target="#flowai">flowAI</a>
+  <ul>
+  <li><a href="#background-2" id="toc-background-2" class="nav-link" data-scroll-target="#background-2">Background</a></li>
+  <li><a href="#first-attempt-1" id="toc-first-attempt-1" class="nav-link" data-scroll-target="#first-attempt-1">First Attempt</a></li>
+  <li><a href="#iterating-1" id="toc-iterating-1" class="nav-link" data-scroll-target="#iterating-1">Iterating</a></li>
+  <li><a href="#saving-fcs-files-1" id="toc-saving-fcs-files-1" class="nav-link" data-scroll-target="#saving-fcs-files-1">Saving FCS Files</a></li>
+  <li><a href="#wrapper-function-1" id="toc-wrapper-function-1" class="nav-link" data-scroll-target="#wrapper-function-1">Wrapper Function</a></li>
+  <li><a href="#visualizing" id="toc-visualizing" class="nav-link" data-scroll-target="#visualizing">Visualizing</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#take-away" id="toc-take-away" class="nav-link" data-scroll-target="#take-away">Take Away</a></li>
   <li><a href="#additional-resources" id="toc-additional-resources" class="nav-link" data-scroll-target="#additional-resources">Additional Resources</a></li>
@@ -580,7 +588,7 @@ gtag('config', 'G-LZ35J3XE4D', { 'anonymize_ip': true});
 <hr>
 <section id="background" class="level1">
 <h1>Background</h1>
-<p>Welcome to <a href="../../Schedule.html">Week 15</a> of the Cytometry in R course. For those keeping track, we are now <a href="../../Schedule.html#cleaning-algorithms">half-way</a> through the course content as originally planed. In the <a href="../../course/15_EvaluatingUnmixing/index.html">last walk-through</a>, we learned how to unmix (and evaluate) our full-stained .fcs files. Having wrapped up the spectral flow cytometry section, our workflow starts to converge back with that of conventional flow and mass cytometry datasets.</p>
+<p>Welcome to <a href="../../Schedule.html">Week 16</a> of the Cytometry in R course. For those keeping track, we are now <a href="../../Schedule.html#cleaning-algorithms">half-way</a> through the course content as originally planed. In the <a href="../../course/15_EvaluatingUnmixing/index.html">last walk-through</a>, we learned how to unmix (and evaluate) our full-stained .fcs files. Having wrapped up the spectral flow cytometry section, our workflow starts to converge back with that of conventional flow and mass cytometry datasets.</p>
 <p>Beyond <a href="../../course/15_EvaluatingUnmixing/index.html">unmixing errors</a>, data quality issues can also arise from instrumental acquisition. These can be due to fluidic-related issues (ex. a sudden clump; a change in acquisition speed; running out of sample; presence of an air-bubble; etc.) or laser-related (ex. a failing laser or detector generating suboptimal data; debris build up on the flow cell that changes the laser delays; etc.). These can affect the entire .fcs file, or a subset of cells within.</p>
 <p>Since these events stray from what we expect during normal acquisition, the resulting data can be of low quality and not representative of the overall sample. These differences can be misinterpreted by downstream <a href="../../Schedule.html#clustering-algorithms">unsupervised analytical approaches</a>, leading to <a href="https://www.colibri-cytometry.com/post/doing-more-with-less-reducing-batch-effects">batch effects</a>, which ultimately could be misinterpreted as underyling biology rather than the actual technical artefact.</p>
 <p>One common approach to screen for these issues involves using a <a href="../../course/15_EvaluatingUnmixing/index.html#xn-plots">1xN</a> plot, displaying Time on the x-axis, and iterating through the individual markers on the y-axis, visually identifying acquired specimens where a particular markers signal is not constant.</p>
@@ -1926,6 +1934,208 @@ tree analysis.</code></pre>
 </section>
 <section id="flowai" class="level2">
 <h2 class="anchored" data-anchor-id="flowai">flowAI</h2>
+<section id="background-2" class="level3">
+<h3 class="anchored" data-anchor-id="background-2">Background</h3>
+<p>Another frequently used data cleaning algorithm is <a href="https://bioconductor.org/packages/3.24/bioc/html/flowAI.html">flowAI</a>. The methodology behind is detailed in this 2016 <a href="https://academic.oup.com/bioinformatics/article/32/16/2473/2240408?login=true">paper</a> published in <em>Bioinformatics</em>. It was also accepted as a Bioconductor package in 2026.</p>
+<p>From the paper, the summary slide of how <code>flowAI</code> works can be seen below. In a nutshell, <code>flowAI</code> takes the position that when it comes to detecting “good” vs.&nbsp;“bad” data, while still requiring field-specific context, the problem is very similar to what other fields (economics, agriculture, etc.) already do to detect anomalies. Consequently, it leverages two other R packages, <code>mfilter</code> and <code>changepoint</code> to automate the anomaly detection within context of cytometry data.</p>
+<p><img src="images/20_SummaryFlowAI.png" class="img-fluid"></p>
+<p><code>flowAI</code> starts off by examining the Flow Rate. This is done by breaking the file into bins of consistent time increments, and determining number of events present. “Good” data would appear as “non-periodic fluctuations, with constant variation”, while any potential issues (change in acquisition speed, clumps, air bubble, etc.) would result in altered event rate.</p>
+<p>Behind the scenes (see <a href="https://academic.oup.com/bioinformatics/article/32/16/2473/2240408?login=true">paper</a> for actual math formulas), for a given point in time, the number of events at any point in time are converted into their respective <em>trend</em> (smooth stable line) and <em>cyclical components</em> (fluctuations away from stable). A penalty is then applied to the flowrate based on those cyclical components, which is subsequently evaluated via <em>extreme studentized deviate (EVD)</em> to test whether spotted issues constitute an anomaly or not. Briefly, whether the observation deviates from the central tendency defined by the <em>median</em> and <em>median absolute deviation (MAD)</em>. The resulting value is then tested, if significant, the outlier event gets excluded. This process is then repeated for subsequent components that were identified.</p>
+<p>Beyond checking Flow Rate, <code>flowAI</code> also checks for signal stability over time. This is intended mainly to spot defective lasers, voltage instability, insufficient vortexing issues. Generating Levey-Jennings Teacking plots for each marker, it focuses on median and the variance. Binary segmentation (implemented via <code>changepoint</code>) is carried out, essentially clustering on basis of variance, before handing off to a least squares approach to return a dispersion metric. Changepoints are defined as location where these resulting values are minimized. The longest continous stretch of signal not containing changepoints is then retained as “good” data.</p>
+<p>Finally, <code>flowAI</code> will check the dynamic range, clearing positive events that fall beyond the margin, while handling negative values in a different manner. Per-channel, a Z-score is calculated, with events falling below the threshold ending up excluded. This works well for conventional flow and mass cytometry data, but may prove an issue for spectral flow cytometry data that includes unmixing errors.</p>
+</section>
+<section id="first-attempt-1" class="level3">
+<h3 class="anchored" data-anchor-id="first-attempt-1">First Attempt</h3>
+<p>To get started, lets go ahead and create a <code>flowAI</code> specific-sub folder to help stay organized.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>StashHere <span class="ot">&lt;-</span> <span class="fu">file.path</span>(OutputLocation, <span class="st">"flowAI"</span>)</span>
+<span id="cb128-2"><a href="#cb128-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb128-3"><a href="#cb128-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(StashHere)){<span class="fu">dir.create</span>(StashHere)}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>With this done, lets go ahead and look up the help file</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb129"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a>?flowAI<span class="sc">::</span>flow_auto_qc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><img src="images/21_FlowAIHelp.png" class="img-fluid"></p>
+<p>Glancing through the documentation, arguments that would likely be useful include:</p>
+<p><em>ChExcludeFS</em> allows you to exclude certain channels (“c(”FSC”, “SSC”)” is the default).</p>
+<p><em>remove_from</em>, which given a character string would define which of the three steps we actually want to carry out. <em>output</em> set to 1 returns cleaned flowFrame, 2 a flowFrame with a new column where bad events are flagged with numeric value &gt;10000, and 3 a list of IDs for poor Quality events.</p>
+<p><em>fcs_QC</em> defines the addon placed in the cleaned .fcs file name (default is “_QC”)</p>
+<p><em>folder_results</em> can be modified to provide a file path rather than have everything end up in your working directory</p>
+<p><em>html_report</em> controls whether the html output is returned (which needs to be set to FALSE if you are rendering in Quarto).</p>
+<p><em>timestep</em> and <em>second_fractionFR</em> mess with the time increments used to bin. <em>alphaFR</em> is the significance level, with default of 0.01.</p>
+<p>And from there, a lot of additional arguments for fine tuning customization. For now, lets run with default settings, with a couple modifiers to help keep our workspace organized.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>Checks <span class="ot">&lt;-</span> <span class="fu">flow_auto_qc</span>(<span class="at">fcsfiles=</span>FlowSet[<span class="dv">1</span>], <span class="at">output =</span> <span class="dv">3</span>,</span>
+<span id="cb130-2"><a href="#cb130-2" aria-hidden="true" tabindex="-1"></a> <span class="at">fcs_QC =</span> <span class="st">"_flowAI"</span>, <span class="at">folder_results=</span>StashHere)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Quality control for the file: INF052_Ctrl_Antibody_Unmixed
+4.95% of anomalous cells detected in the flow rate check. 
+0% of anomalous cells detected in signal acquisition check. 
+0.07% of anomalous cells detected in the dynamic range check. </code></pre>
+</div>
+</div>
+<p>Checking the output folder, we find that we did get back three items (the cleaned .fcs file, as well as the .txt and .html files). Of these, the html file is the most informative, being analogous to the PeacoQC .png output. Opening it, for our file we find the FlowRate check</p>
+<p><img src="images/11_FlowAI_Check1.png" class="img-fluid"></p>
+<p>Overall, we can see that the anomalies are the events that are falling beyond the central tendency, and ending up excluded. Contrasting to PeacoQC, they include events across the entire file rather than bins.</p>
+<p>We can net find the Signal Anomalies output, which based on the printed readout while running didn’t identify any issues, but still returned the corresponding Levey-Jennings tracking plots.</p>
+<p><img src="images/12_SignalAnomalies.png" class="img-fluid"></p>
+<p>And last, but not least, we have the Dynamic range check. This is not particularly informative, but does appear to have removed some negative outliers.</p>
+<p><img src="images/13_DynamicRangeCheck.png" class="img-fluid"></p>
+</section>
+<section id="iterating-1" class="level3">
+<h3 class="anchored" data-anchor-id="iterating-1">Iterating</h3>
+<p>Lets go ahead and rearrange to allow for the evaluation of all our .fcs files within the flowSet.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb132"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a>Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>FlowSet, <span class="at">.f=</span>flow_auto_qc, <span class="at">output =</span> <span class="dv">3</span>,</span>
+<span id="cb132-2"><a href="#cb132-2" aria-hidden="true" tabindex="-1"></a> <span class="at">fcs_QC =</span> <span class="st">"_flowAI"</span>, <span class="at">folder_results=</span>StashHere)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><img src="images/14_flowAIChecks.png" class="img-fluid"></p>
+<p>Overall, the main removals appear to be related to the FlowRate, with some dynamic range check removals as well.</p>
+</section>
+<section id="saving-fcs-files-1" class="level3">
+<h3 class="anchored" data-anchor-id="saving-fcs-files-1">Saving FCS Files</h3>
+<p>For <code>flowAI</code>, we automatically get back the cleaned .fcs files. Considering this R package was from 2016, it is likely that it will likely have a similar issue to the one we encountered with <code>PeacoQC</code> with not reversing the transformation from our cytoframe-derived flowFrames. To be sure, we can open up one of these files in <a href="">Floreada</a></p>
+<p><img src="images/OhNotNotFlowAIToo.png" class="img-fluid"></p>
+<p>And as suspected, did not properly handle the reversal. Fortunately, having built out the coding infrastructure to handle a similar issue for <code>PeacoQC</code>, we can quickly duplicate those functions and modify so that they can also handle <code>flowAI</code> outputs.</p>
+</section>
+<section id="wrapper-function-1" class="level3">
+<h3 class="anchored" data-anchor-id="wrapper-function-1">Wrapper Function</h3>
+<p>To get started, lets duplicate and start modifying <code>PeacoQC_Wrapped()</code>. Main edit will be passing in arguments to <code>flow_auto_wc</code>, and handing off the generated outputs to our “Checks” variable.</p>
+<p>The rest of the function willn remain the same up until everythign gets <code>map2</code> iterated into the <code>WrappedInternal()</code> function. Since “Checks” contains very different list, we will need to set it up to handle a new argument that defines which method to use (either “PeacoQC” or “flowAI”). This allows us to generalize the existing function, rather than needing to duplicate it under its own name.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb133"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' Wrapper function for flowAI</span></span>
+<span id="cb133-2"><a href="#cb133-2" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
+<span id="cb133-3"><a href="#cb133-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param fs Our flowSet object</span></span>
+<span id="cb133-4"><a href="#cb133-4" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param previousGS Our previous GS object</span></span>
+<span id="cb133-5"><a href="#cb133-5" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param outpath Where to store our objects</span></span>
+<span id="cb133-6"><a href="#cb133-6" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param html_report Default TRUE</span></span>
+<span id="cb133-7"><a href="#cb133-7" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
+<span id="cb133-8"><a href="#cb133-8" aria-hidden="true" tabindex="-1"></a><span class="co">#' @importFrom purrr map walk2</span></span>
+<span id="cb133-9"><a href="#cb133-9" aria-hidden="true" tabindex="-1"></a><span class="co">#' @importFrom flowWorkspace gh_get_transformations transformList transform</span></span>
+<span id="cb133-10"><a href="#cb133-10" aria-hidden="true" tabindex="-1"></a><span class="co">#'  GatingSet</span></span>
+<span id="cb133-11"><a href="#cb133-11" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
+<span id="cb133-12"><a href="#cb133-12" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
+<span id="cb133-13"><a href="#cb133-13" aria-hidden="true" tabindex="-1"></a>flowAI_Wrapped <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, previousGS, outpath, <span class="at">html_report =</span> <span class="cn">TRUE</span>){</span>
+<span id="cb133-14"><a href="#cb133-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb133-15"><a href="#cb133-15" aria-hidden="true" tabindex="-1"></a>    Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>fs, <span class="at">.f=</span>flowAI<span class="sc">::</span>flow_auto_qc,</span>
+<span id="cb133-16"><a href="#cb133-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">output =</span> <span class="dv">3</span>, <span class="at">fcs_QC =</span> <span class="st">"_flowAI"</span>, <span class="at">folder_results=</span>outpath, <span class="at">html_report=</span>html_report)</span>
+<span id="cb133-17"><a href="#cb133-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb133-18"><a href="#cb133-18" aria-hidden="true" tabindex="-1"></a>    TheInverseTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb133-19"><a href="#cb133-19" aria-hidden="true" tabindex="-1"></a>    InverseTransformList <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(TheInverseTransform), TheInverseTransform)</span>
+<span id="cb133-20"><a href="#cb133-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb133-21"><a href="#cb133-21" aria-hidden="true" tabindex="-1"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">transform</span>(fs, InverseTransformList)</span>
+<span id="cb133-22"><a href="#cb133-22" aria-hidden="true" tabindex="-1"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>Raw_FS)</span>
+<span id="cb133-23"><a href="#cb133-23" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb133-24"><a href="#cb133-24" aria-hidden="true" tabindex="-1"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">GatingSet</span>(Raw_FS)</span>
+<span id="cb133-25"><a href="#cb133-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb133-26"><a href="#cb133-26" aria-hidden="true" tabindex="-1"></a>    TheTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">only.function =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb133-27"><a href="#cb133-27" aria-hidden="true" tabindex="-1"></a>    TheTransformList <span class="ot">&lt;-</span> flowWorkspace<span class="sc">::</span><span class="fu">transformerList</span>(<span class="fu">names</span>(TheTransform), TheTransform)</span>
+<span id="cb133-28"><a href="#cb133-28" aria-hidden="true" tabindex="-1"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">transform</span>(NewGatingSet, TheTransformList)</span>
+<span id="cb133-29"><a href="#cb133-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb133-30"><a href="#cb133-30" aria-hidden="true" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">walk2</span>(<span class="at">.x =</span> NewGatingSet, <span class="at">.y =</span> Checks, <span class="at">.f =</span> WrappedInternal,</span>
+<span id="cb133-31"><a href="#cb133-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">theMethod=</span><span class="st">"flowAI"</span>)</span>
+<span id="cb133-32"><a href="#cb133-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb133-33"><a href="#cb133-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(NewGatingSet)</span>
+<span id="cb133-34"><a href="#cb133-34" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Working down a level, we add a <a href="">conditional</a>, and specify within the curly brackets what steps are needed for <code>flowAI</code> or <code>PeacoQC</code> respectively to get back our “good” vs “bad” event indices.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb134"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb134-1"><a href="#cb134-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' Orchestrates the addition of "Good' and "Bad" gates to a GatingSet based</span></span>
+<span id="cb134-2"><a href="#cb134-2" aria-hidden="true" tabindex="-1"></a><span class="co">#'  on the PeacoQC or flowAI outputs</span></span>
+<span id="cb134-3"><a href="#cb134-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
+<span id="cb134-4"><a href="#cb134-4" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param x The iterated in cytoframe object</span></span>
+<span id="cb134-5"><a href="#cb134-5" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param y The PeacoQC output</span></span>
+<span id="cb134-6"><a href="#cb134-6" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param theMethod Whether the inputs are coming from "PeacoQC" or "flowAI"</span></span>
+<span id="cb134-7"><a href="#cb134-7" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
+<span id="cb134-8"><a href="#cb134-8" aria-hidden="true" tabindex="-1"></a><span class="co">#' @importFrom flowWorkspace gh_pop_get_data gs_pop_add makeGate </span></span>
+<span id="cb134-9"><a href="#cb134-9" aria-hidden="true" tabindex="-1"></a><span class="co">#'  gh_pop_set_indices</span></span>
+<span id="cb134-10"><a href="#cb134-10" aria-hidden="true" tabindex="-1"></a><span class="co">#' @importFrom flowCore rectangleGate</span></span>
+<span id="cb134-11"><a href="#cb134-11" aria-hidden="true" tabindex="-1"></a><span class="co">#' @importFrom stats setNames</span></span>
+<span id="cb134-12"><a href="#cb134-12" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
+<span id="cb134-13"><a href="#cb134-13" aria-hidden="true" tabindex="-1"></a>WrappedInternal <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, theMethod){</span>
+<span id="cb134-14"><a href="#cb134-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-15"><a href="#cb134-15" aria-hidden="true" tabindex="-1"></a>    n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>))</span>
+<span id="cb134-16"><a href="#cb134-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-17"><a href="#cb134-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (theMethod <span class="sc">==</span> <span class="st">"flowAI"</span>){</span>
+<span id="cb134-18"><a href="#cb134-18" aria-hidden="true" tabindex="-1"></a>        bad <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
+<span id="cb134-19"><a href="#cb134-19" aria-hidden="true" tabindex="-1"></a>        good <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">TRUE</span>, n)</span>
+<span id="cb134-20"><a href="#cb134-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="fu">length</span>(bad) <span class="sc">&gt;</span> <span class="dv">0</span>) good[bad] <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb134-21"><a href="#cb134-21" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> <span class="cf">if</span> (theMethod <span class="sc">==</span> <span class="st">"PeacoQC"</span>) {</span>
+<span id="cb134-22"><a href="#cb134-22" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb134-23"><a href="#cb134-23" aria-hidden="true" tabindex="-1"></a>    good <span class="ot">&lt;-</span> <span class="fu">as.logical</span>(y<span class="sc">$</span>GoodCells)</span>
+<span id="cb134-24"><a href="#cb134-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-25"><a href="#cb134-25" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {<span class="fu">stop</span>(<span class="st">"Method Unknown"</span>)}</span>
+<span id="cb134-26"><a href="#cb134-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-27"><a href="#cb134-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stopifnot</span>(<span class="fu">length</span>(good) <span class="sc">==</span> <span class="fu">nrow</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>)))</span>
+<span id="cb134-28"><a href="#cb134-28" aria-hidden="true" tabindex="-1"></a>    chan <span class="ot">&lt;-</span> <span class="fu">colnames</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>))[<span class="dv">1</span>]</span>
+<span id="cb134-29"><a href="#cb134-29" aria-hidden="true" tabindex="-1"></a>    makeGate <span class="ot">&lt;-</span> <span class="cf">function</span>(id){</span>
+<span id="cb134-30"><a href="#cb134-30" aria-hidden="true" tabindex="-1"></a>        flowCore<span class="sc">::</span><span class="fu">rectangleGate</span>(<span class="at">filterId =</span> id,</span>
+<span id="cb134-31"><a href="#cb134-31" aria-hidden="true" tabindex="-1"></a>            <span class="at">.gate =</span> <span class="fu">setNames</span>(<span class="fu">list</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="cn">Inf</span>)), chan))</span>
+<span id="cb134-32"><a href="#cb134-32" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb134-33"><a href="#cb134-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-34"><a href="#cb134-34" aria-hidden="true" tabindex="-1"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Good"</span>), <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Good"</span>)</span>
+<span id="cb134-35"><a href="#cb134-35" aria-hidden="true" tabindex="-1"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Bad"</span>),  <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Bad"</span>)</span>
+<span id="cb134-36"><a href="#cb134-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-37"><a href="#cb134-37" aria-hidden="true" tabindex="-1"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Good"</span>, good)</span>
+<span id="cb134-38"><a href="#cb134-38" aria-hidden="true" tabindex="-1"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Bad"</span>, <span class="sc">!</span>good)</span>
+<span id="cb134-39"><a href="#cb134-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-40"><a href="#cb134-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">invisible</span>(x)</span>
+<span id="cb134-41"><a href="#cb134-41" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Alright, after running each functions code-chunk to ensure everything is active in our local environment, lets see if these changes worked.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb135"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">flowAI_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb135-2"><a href="#cb135-2" aria-hidden="true" tabindex="-1"></a> <span class="at">outpath=</span>StashHere,</span>
+<span id="cb135-3"><a href="#cb135-3" aria-hidden="true" tabindex="-1"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">html_report=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Quality control for the file: INF052_Ctrl_Antibody_Unmixed
+4.95% of anomalous cells detected in the flow rate check. 
+0% of anomalous cells detected in signal acquisition check. 
+0.07% of anomalous cells detected in the dynamic range check. </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb137"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb137-1"><a href="#cb137-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(NewGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-75-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="visualizing" class="level3">
+<h3 class="anchored" data-anchor-id="visualizing">Visualizing</h3>
+<p>Good so far, and as far as plots</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb138"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb138-1"><a href="#cb138-1" aria-hidden="true" tabindex="-1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-76-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Very nice, and for completionist sake</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb139"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb139-1"><a href="#cb139-1" aria-hidden="true" tabindex="-1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]], <span class="at">x=</span><span class="st">"BUV496-A"</span>, <span class="at">y=</span><span class="st">"BUV805-A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-77-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>And we will leave adjusting fine-tuning arguments for another day.</p>
+</section>
 </section>
 </section>
 <section id="take-away" class="level1">

@@ -23,7 +23,7 @@ For screen-shot slides, click [here]()
 
 # Background
 
-Welcome to [Week 15](/Schedule.qmd) of the Cytometry in R course. For those keeping track, we are now [half-way](/Schedule.qmd#cleaning-algorithms) through the course content as originally planed. In the [last walk-through](/course/15_EvaluatingUnmixing/index.qmd), we learned how to unmix (and evaluate) our full-stained .fcs files.
+Welcome to [Week 16](/Schedule.qmd) of the Cytometry in R course. For those keeping track, we are now [half-way](/Schedule.qmd#cleaning-algorithms) through the course content as originally planed. In the [last walk-through](/course/15_EvaluatingUnmixing/index.qmd), we learned how to unmix (and evaluate) our full-stained .fcs files.
 Having wrapped up the spectral flow cytometry section, our workflow starts to converge back with that of conventional flow and mass cytometry datasets. 
 
 Beyond [unmixing errors](/course/15_EvaluatingUnmixing/index.qmd), data quality issues can also arise from instrumental acquisition. These can be due to fluidic-related issues (ex. a sudden clump; a change in acquisition speed; running out of sample; presence of an air-bubble; etc.) or laser-related (ex. a failing laser or detector generating suboptimal data;  debris build up on the flow cell that changes the laser delays; etc.). These can affect the entire .fcs file, or a subset of cells within. 
@@ -1124,6 +1124,225 @@ And we can see that last section wasn't 10 consecutive bins in length, so it end
 
 ## flowAI
 
+### Background
+
+Another frequently used data cleaning algorithm is [flowAI](https://bioconductor.org/packages/3.24/bioc/html/flowAI.html). The methodology behind is detailed in this 2016 [paper](https://academic.oup.com/bioinformatics/article/32/16/2473/2240408?login=true) published in *Bioinformatics*. It was also accepted as a Bioconductor package in 2026. 
+
+From the paper, the summary slide of how `flowAI` works can be seen below. In a nutshell, `flowAI` takes the position that when it comes to detecting "good" vs. "bad" data, while still requiring field-specific context, the problem is very similar to what other fields (economics, agriculture, etc.) already do to detect anomalies. Consequently, it leverages two other R packages, `mfilter` and `changepoint` to automate the anomaly detection within context of cytometry data. 
+
+![](images/20_SummaryFlowAI.png)
+
+`flowAI` starts off by examining the Flow Rate. This is done by breaking the file into bins of consistent time increments, and determining number of events present. "Good" data would appear as "non-periodic fluctuations, with constant variation", while any potential issues (change in acquisition speed, clumps, air bubble, etc.) would result in altered event rate. 
+
+Behind the scenes (see [paper](https://academic.oup.com/bioinformatics/article/32/16/2473/2240408?login=true) for actual math formulas), for a given point in time, the number of events at any point in time are converted into their respective *trend* (smooth stable line) and *cyclical components* (fluctuations away from stable). A penalty is then applied to the flowrate based on those cyclical components, which is subsequently evaluated via *extreme studentized deviate (EVD)* to test whether spotted issues constitute an anomaly or not. Briefly, whether the observation deviates from the central tendency defined by the *median* and *median absolute deviation (MAD)*. The resulting value is then tested, if significant, the outlier event gets excluded. This process is then repeated for subsequent components that were identified. 
+
+Beyond checking Flow Rate, `flowAI` also checks for signal stability over time. This is intended mainly to spot defective lasers, voltage instability, insufficient vortexing issues. Generating Levey-Jennings Teacking plots for each marker, it focuses on median and the variance. Binary segmentation (implemented via `changepoint`) is carried out, essentially clustering on basis of variance, before handing off to a least squares approach to return a dispersion metric. Changepoints are defined as location where these resulting values are minimized. The longest continous stretch of signal not containing changepoints is then retained as "good" data. 
+
+Finally, `flowAI` will check the dynamic range, clearing positive events that fall beyond the margin, while handling negative values in a different manner. Per-channel, a Z-score is calculated, with events falling below the threshold ending up excluded. This works well for conventional flow and mass cytometry data, but may prove an issue for spectral flow cytometry data that includes unmixing errors. 
+
+
+### First Attempt
+
+To get started, lets go ahead and create a `flowAI` specific-sub folder to help stay organized. 
+
+```{r}
+#| eval: TRUE
+StashHere <- file.path(OutputLocation, "flowAI")
+
+if (!dir.exists(StashHere)){dir.create(StashHere)}
+```
+
+With this done, lets go ahead and look up the help file
+
+```{r}
+#| eval: FALSE
+?flowAI::flow_auto_qc
+```
+
+![](images/21_FlowAIHelp.png)
+
+Glancing through the documentation, arguments that would likely be useful include:
+
+*ChExcludeFS* allows you to exclude certain channels ("c("FSC", "SSC")" is the 
+default). 
+
+*remove_from*, which given a character string would define which of the three steps we actually want to carry out. *output* set to 1 returns cleaned flowFrame, 2 a flowFrame with a new column where bad events are flagged with numeric value >10000, and 3 a list of IDs for poor Quality events. 
+
+*fcs_QC* defines the addon placed in the cleaned .fcs file name (default is "_QC")
+
+*folder_results* can be modified to provide a file path rather than have everything end up in your working directory
+
+*html_report* controls whether the html output is returned (which needs to be set to FALSE if you are rendering in Quarto). 
+
+*timestep* and *second_fractionFR* mess with the time increments used to bin. *alphaFR* is the significance level, with default of 0.01. 
+
+And from there, a lot of additional arguments for fine tuning customization. For now, lets run with  default settings, with a couple modifiers to help keep our workspace organized. 
+
+```{r}
+#| eval: TRUE
+Checks <- flow_auto_qc(fcsfiles=FlowSet[1], output = 3,
+ fcs_QC = "_flowAI", folder_results=StashHere)
+```
+
+Checking the output folder, we find that we did get back three items (the cleaned .fcs file, as well as the .txt and .html files). Of these, the html file is the most informative, being analogous to the PeacoQC .png output. Opening it, for our file we find the FlowRate check
+
+![](images/11_FlowAI_Check1.png)
+
+Overall, we can see that the anomalies are the events that are falling beyond the central tendency, and ending up excluded. Contrasting to PeacoQC, they include events across the entire file rather than bins. 
+
+We can net find the Signal Anomalies output, which based on the printed readout while running didn't identify any issues, but still returned the corresponding Levey-Jennings tracking plots. 
+
+![](images/12_SignalAnomalies.png)
+
+And last, but not least, we have the Dynamic range check. This is not particularly informative, but does appear to have removed some negative outliers. 
+
+![](images/13_DynamicRangeCheck.png)
+
+### Iterating
+
+Lets go ahead and rearrange to allow for the evaluation of all our .fcs files within the flowSet. 
+
+```{r}
+#| eval: FALSE
+Checks <- purrr::map(.x=FlowSet, .f=flow_auto_qc, output = 3,
+ fcs_QC = "_flowAI", folder_results=StashHere)
+```
+
+![](images/14_flowAIChecks.png)
+
+Overall, the main removals appear to be related to the FlowRate, with some dynamic range check removals as well. 
+
+### Saving FCS Files
+
+For `flowAI`, we automatically get back the cleaned .fcs files. Considering this R package was from 2016, it is likely that it will likely have a similar issue to the one we encountered with `PeacoQC` with not reversing the transformation from our cytoframe-derived flowFrames. To be sure, we can open up one of these files in  [Floreada]()
+
+![](images/OhNotNotFlowAIToo.png)
+
+And as suspected, did not properly handle the reversal. Fortunately, having built out the coding infrastructure to handle a similar issue for `PeacoQC`, we can quickly duplicate those functions and modify so that they can also handle `flowAI` outputs. 
+
+### Wrapper Function
+
+To get started, lets duplicate and start modifying `PeacoQC_Wrapped()`. Main edit will be passing in arguments to `flow_auto_wc`, and handing off the generated outputs to our "Checks" variable. 
+
+The rest of the function willn remain the same up until everythign gets `map2` iterated into the `WrappedInternal()` function. Since "Checks" contains very different list, we will need to set it up to handle a new argument that defines which method to use  (either "PeacoQC" or "flowAI"). This allows us to generalize the existing function, rather than needing to duplicate it under its own name.  
+
+```{r}
+#| code-fold: show
+
+#' Wrapper function for flowAI
+#' 
+#' @param fs Our flowSet object
+#' @param previousGS Our previous GS object
+#' @param outpath Where to store our objects
+#' @param html_report Default TRUE
+#' 
+#' @importFrom purrr map walk2
+#' @importFrom flowWorkspace gh_get_transformations transformList transform
+#'  GatingSet
+#' 
+#' 
+flowAI_Wrapped <- function(fs, previousGS, outpath, html_report = TRUE){
+
+    Checks <- purrr::map(.x=fs, .f=flowAI::flow_auto_qc,
+    output = 3, fcs_QC = "_flowAI", folder_results=outpath, html_report=html_report)
+
+    TheInverseTransform <- gh_get_transformations(previousGS[[1]], inverse = TRUE)
+    InverseTransformList <- transformList(names(TheInverseTransform), TheInverseTransform)
+
+    Raw_FS <- transform(fs, InverseTransformList)
+    Raw_FS <- GUID_Update(fs=Raw_FS)
+    
+    NewGatingSet <- GatingSet(Raw_FS)
+
+    TheTransform <- gh_get_transformations(previousGS[[1]], only.function = FALSE)
+    TheTransformList <- flowWorkspace::transformerList(names(TheTransform), TheTransform)
+    NewGatingSet <- transform(NewGatingSet, TheTransformList)
+
+    purrr::walk2(.x = NewGatingSet, .y = Checks, .f = WrappedInternal,
+    theMethod="flowAI")
+
+    return(NewGatingSet)
+}
+```
+
+Working down a level, we add a [conditional](), and specify within the curly brackets what steps are needed for `flowAI` or `PeacoQC` respectively to get back our "good" vs "bad" event indices. 
+
+
+```{r}
+#| code-fold: show
+
+#' Orchestrates the addition of "Good' and "Bad" gates to a GatingSet based
+#'  on the PeacoQC or flowAI outputs
+#' 
+#' @param x The iterated in cytoframe object
+#' @param y The PeacoQC output
+#' @param theMethod Whether the inputs are coming from "PeacoQC" or "flowAI"
+#' 
+#' @importFrom flowWorkspace gh_pop_get_data gs_pop_add makeGate 
+#'  gh_pop_set_indices
+#' @importFrom flowCore rectangleGate
+#' @importFrom stats setNames
+#' 
+WrappedInternal <- function(x, y, theMethod){
+
+    n <- nrow(flowWorkspace::gh_pop_get_data(x, "root"))
+
+    if (theMethod == "flowAI"){
+        bad <- unlist(y)
+        good <- rep(TRUE, n)
+        if (length(bad) > 0) good[bad] <- FALSE
+    } else if (theMethod == "PeacoQC") {
+    
+    good <- as.logical(y$GoodCells)
+
+    } else {stop("Method Unknown")}
+
+    stopifnot(length(good) == nrow(gh_pop_get_data(x, "root")))
+    chan <- colnames(gh_pop_get_data(x, "root"))[1]
+    makeGate <- function(id){
+        flowCore::rectangleGate(filterId = id,
+            .gate = setNames(list(c(-Inf, Inf)), chan))
+    }
+
+    flowWorkspace::gs_pop_add(x, gate = makeGate("Good"), parent = "root", name = "Good")
+    flowWorkspace::gs_pop_add(x, gate = makeGate("Bad"),  parent = "root", name = "Bad")
+
+    flowWorkspace::gh_pop_set_indices(x, "Good", good)
+    flowWorkspace::gh_pop_set_indices(x, "Bad", !good)
+
+    invisible(x)
+}
+```
+
+Alright, after running each functions code-chunk to ensure everything is active in our local environment, lets see if these changes worked. 
+
+```{r}
+#| eval: TRUE
+#| message: FALSE
+#| warning: FALSE
+
+NewGatingSet <- flowAI_Wrapped(fs=FlowSet[1],
+ outpath=StashHere,
+ previousGS = TheGatingSet, html_report=FALSE)
+
+plot(NewGatingSet)
+```
+
+### Visualizing
+
+Good so far, and as far as plots
+
+```{r}
+GoodBadPlots(NewGatingSet[[1]])
+```
+
+Very nice, and for completionist sake
+
+```{r}
+GoodBadPlots(NewGatingSet[[1]], x="BUV496-A", y="BUV805-A")
+```
+
+And we will leave adjusting fine-tuning arguments for another day. 
 
 # Take Away
 
