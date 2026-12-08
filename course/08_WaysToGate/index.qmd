@@ -51,39 +51,13 @@ packageVersion("openCyto")
 packageVersion("flowGate")
 ```
 
-Unfortunately, [flowGate](https://github.com/NKInstinct/flowGate) is one of the Bioconductor packages that got caught up by the `ggplot2` version 4 changes that broke `ggcyto` earlier in the [year](https://github.com/RGLab/ggcyto/issues?q=is%3Aissue%20state%3Aclosed). While the `ggcyto` side of the code has now been updated and is in working order, the `flowGate` side of the code still needs to be updated accordingly.
-
-At the time of this class in April 2026, I have not heard back on my [bug report](https://github.com/NKInstinct/flowGate/issues/11). Functionally, this means if we try to use the package version installed via Bioconductor, it will install, but when we try to launch the Shiny app it will crash.
-
-Fortunately, since the software is [open-source](https://en.wikipedia.org/wiki/Free_and_open-source_software), we were able to look at the source code, find a solution to the bug, and implement the changes to our own [forked](https://en.wikipedia.org/wiki/Fork_(software_development)) version of the R package. So for this class, while we wait for the `flowGate` maintainers to [upstream](https://en.wikipedia.org/wiki/Upstream_(software_development)) the bug-fixes. 
-
-### Installing forked flowGate
-
-If you already have installed flowGate, you will need to use the `remove.packages()` function to uninstall it. Once this is done, close and reopen Positron. 
-
-```{r}
-# remove.packages("flowGate")
-```
-
-As our forked version of `flowGate` is on GitHub, we will need to use the `remotes` package to install it using the `install_github()` command. Alternatively, if you completed the [Week 01](/course/01_InstallingRPackages/index.qmd#take-home-problems) take-home problems and have the `pak` R package installed, you could alternatively use the `pkg_install` function.
-
-```{r}
-library(remotes) # CRAN # install.packages("remotes")
-# library(pak) # CRAN # install.packages("pak")
-```
+If you are missing any of these, please go ahead and install them from their Bioconductor repository
 
 ```{r}
 #| eval: FALSE
-
-install_github("DavidRach/flowGate")
-
-# pkg_install("DavidRach/flowGate")
-```
-
-Once this forked version from GitHub is installed, you should see the following for the version number
-
-```{r}
-packageVersion("flowGate")
+BiocManager::install("ggcyto")
+BiocManager::install("openCyto")
+BiocManager::install("flowGate")
 ```
 
 ### Attach required packages
