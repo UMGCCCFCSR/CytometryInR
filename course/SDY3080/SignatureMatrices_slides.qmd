@@ -68,15 +68,23 @@ This walk-through will share a lot of the content that is being covered in [Week
 
 ::: {.fragment}
 ::: {.callout-tip title="."}
-As was mentioned in the last walk-through, we are using the developmental version of the `flowGate` package that contains the new functions needed to adjust individual gates for individual specimens. Due to the twice yearly release cycle of Bioconductor packages, the easiest way to  take advantage of these new functions is to install this version of `flowGate` via GitHub. 
+Before proceeding, make sure you have the most recent version of flowGate and Luciernaga installed. Let's check via `packageVersion()` to ensure we have at least the following versions installed. 
 :::
+:::
+
+::: {.fragment}
+```{r}
+packageVersion("flowGate") # Needs to be 1.14.0 or above
+packageVersion("Luciernaga") # Needs to be 0.99.13 or above
+```
+
 :::
 
 ---
 
 ::: {.fragment}
 ::: {.callout-tip title="."}
-If you have already done this in the last walk-through, you are all set. Otherwise, as always, it is easier if you first remove the R package, close and reopen Positron, then install the new version. 
+If not, lets proceed to reinstall. 
 :::
 :::
 
@@ -84,69 +92,7 @@ If you have already done this in the last walk-through, you are all set. Otherwi
 ```{r}
 #| eval: FALSE
 
-# Remove existing installation
-remove.packages("flowGate")
-
-# Install the new version
-remotes::install_github("NKInstinct/flowGate") # If non-functional, try the class fork at "DavidRach/flowGate"
-```
-
-:::
-
----
-
-::: {.fragment}
-::: {.callout-tip title="."}
-Once this is done, check what version is installed using the `packageVersion()` function. The version containing both the ggplot2/ggcyto bug fixes as well as the new gating functions should be any version starting at/after 1.31.1
-:::
-:::
-
-::: {.fragment}
-```{r}
-packageVersion("flowGate")
-```
-
-:::
-
----
-
-::: {.fragment}
-::: {.callout-tip title="."}
-Additionally, we will be using the most recent version of the Luciernaga package, which has new orchestration functions intended to make setting up fluorophore-specific gates for the correct single-color easier than it would be to specify each of these gates individually. 
-:::
-:::
-
----
-
-::: {.fragment}
-::: {.callout-tip title="."}
-If you run `packageVersion()`, you should have version 0.99.10 or greater installed to take advantage of the orchestration functions that are needed for this walk-through. 
-:::
-:::
-
-::: {.fragment}
-```{r}
-packageVersion("Luciernaga")
-```
-
-:::
-
----
-
-::: {.fragment}
-::: {.callout-tip title="."}
-If you ned to install the newest version, proceed and repeat the uninstall/reinstall steps below. 
-:::
-:::
-
-::: {.fragment}
-```{r}
-#| eval: FALSE
-
-# Remove existing installation
-remove.packages("Luciernaga")
-
-# Install the new version
+BiocManager::install("NKInstinct/flowGate") 
 remotes::install_github("DavidRach/Luciernaga")
 ```
 

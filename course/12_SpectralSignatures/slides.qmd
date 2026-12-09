@@ -115,15 +115,22 @@ If you want to follow along with your own spectral flow cytometry dataset, you c
 
 ::: {.fragment}
 ::: {.callout-tip title="."}
-Over the "early summer" break, taking advantage of the open-source nature of the projects, I tackled some issues for both the [flowGate](https://github.com/NKInstinct/flowGate/commits/master/) and [Luciernaga](https://github.com/DavidRach/Luciernaga/commits/main/) R packages, providing some additional useful functions to make the implementation of this walk-through easier. To take advantage of these changes, you will need to make sure to update both packages before continuing.
+Before proceeding, make sure you have the most recent version of flowGate and Luciernaga installed. Let's check via `packageVersion()` to ensure we have at least the following versions installed. 
 :::
 :::
 
----
+::: {.fragment}
+```{r}
+packageVersion("flowGate") # Needs to be 1.14.0 or above
+packageVersion("Luciernaga") # Needs to be 0.99.13 or above
+```
+
+:::
+
 
 ::: {.fragment}
 ::: {.callout-tip title="."}
-The easiest way to accomplish this would be to first uninstall these packages via the `remove.packages()` function
+If not, lets proceed to reinstall. 
 :::
 :::
 
@@ -131,46 +138,12 @@ The easiest way to accomplish this would be to first uninstall these packages vi
 ```{r}
 #| eval: FALSE
 
-remove.packages("flowGate")
-remove.packages("Luciernaga")
+BiocManager::install("NKInstinct/flowGate") 
+remotes::install_github("DavidRach/Luciernaga")
 ```
 
 :::
 
----
-
-::: {.fragment}
-::: {.callout-tip title="."}
-At which point, they can be reinstalled via the `remotes` package `install_github()` function. 
-:::
-:::
-
-::: {.fragment}
-```{r}
-#| eval: FALSE
-
-library(remotes)
-install_github("NKInstinct/flowGate") # Alternatively via BiocManager::install for the "developmental" branch
-install_github("DavidRach/Luciernaga")
-```
-
-:::
-
----
-
-::: {.fragment}
-::: {.callout-tip title="."}
-At which point, we can check via `packageVersion()` to ensure we have at least the following versions installed. 
-:::
-:::
-
-::: {.fragment}
-```{r}
-packageVersion("flowGate") # Needs to be 1.31.1 or above
-packageVersion("Luciernaga") # Needs to be 0.99.10 or above
-```
-
-:::
 
 ---
 
