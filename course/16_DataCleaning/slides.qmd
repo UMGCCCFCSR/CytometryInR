@@ -617,6 +617,9 @@ At this point, we have what we need to run `PeacoQC`. Lets start by providing ju
 
 ::: {.fragment}
 ```{r}
+#| message: TRUE
+#| warning: TRUE
+
 Checks <- PeacoQC(ff=FlowSet[[1]], save_fcs=FALSE,
  name_directory=StashHere, channels=TheseMarkers,
  determine_good_cells = "all",  plot=TRUE) # all #MAD #IT
@@ -683,7 +686,7 @@ And separately, for our Dump/Lineage- channel, we find 3 lines, corresponding to
 
 ::: {.fragment}
 ::: {.callout-tip title="."}
-We can also find the flagged channel that resulted in the increasing/decreasing trendline warning we have already encoutnered
+We can also find the flagged channel that resulted in the increasing/decreasing trendline warning we have already encountered
 :::
 :::
 
@@ -760,7 +763,7 @@ PeacoQCed
 
 ::: {.fragment}
 ::: {.callout-tip title="."}
-Now that we havesuccessfully run `PeacoQC` on a single flowFrame, lets re-arrange our previous code to allow us to iterate through the flowSet using the `purrr` packages `walk()` function. 
+Now that we have successfully run `PeacoQC` on a single flowFrame, lets re-arrange our previous code to allow us to iterate through the flowSet using the `purrr` packages `walk()` function. 
 :::
 :::
 
@@ -2157,7 +2160,7 @@ And we can see that last section wasn't 10 consecutive bins in length, so it end
 
 ::: {.fragment}
 ::: {.callout-tip title="."}
-Another frequently used data cleaning algorithm is [flowAI](https://bioconductor.org/packages/3.24/bioc/html/flowAI.html). The methodology behind is detailed in this 2016 [paper](https://academic.oup.com/bioinformatics/article/32/16/2473/2240408?login=true) published in *Bioinformatics*. It was also accepted as a Bioconductor package in 2026. 
+Another frequently used data cleaning algorithm is [flowAI](https://bioconductor.org/packages/3.24/bioc/html/flowAI.html). The methodology behind is detailed in this 2016 [paper](https://academic.oup.com/bioinformatics/article/32/16/2473/2240408?login=true) published in *Bioinformatics*. It was also accepted as a Bioconductor package in 2016. 
 :::
 :::
 
@@ -2191,7 +2194,7 @@ Behind the scenes (see [paper](https://academic.oup.com/bioinformatics/article/3
 
 ::: {.fragment}
 ::: {.callout-tip title="."}
-Beyond checking Flow Rate, `flowAI` also checks for signal stability over time. This is intended mainly to spot defective lasers, voltage instability, insufficient vortexing issues. Generating Levey-Jennings Teacking plots for each marker, it focuses on median and the variance. Binary segmentation (implemented via `changepoint`) is carried out, essentially clustering on basis of variance, before handing off to a least squares approach to return a dispersion metric. Changepoints are defined as location where these resulting values are minimized. The longest continous stretch of signal not containing changepoints is then retained as "good" data. 
+Beyond checking Flow Rate, `flowAI` also checks for signal stability over time. This is intended mainly to spot defective lasers, voltage instability, insufficient vortexing issues. Generating Levey-Jennings Tracking plots for each marker, it focuses on median and the variance. Binary segmentation (implemented via `changepoint`) is carried out, essentially clustering on basis of variance, before handing off to a least squares approach to return a dispersion metric. Changepoints are defined as location where these resulting values are minimized. The longest continous stretch of signal not containing changepoints is then retained as "good" data. 
 :::
 :::
 
@@ -2412,7 +2415,7 @@ And as suspected, did not properly handle the reversal. Fortunately, having buil
 
 ::: {.fragment}
 ::: {.callout-tip title="."}
-To get started, lets duplicate and start modifying `PeacoQC_Wrapped()`. Main edit will be passing in arguments to `flow_auto_wc`, and handing off the generated outputs to our "Checks" variable. 
+To get started, lets duplicate and start modifying `PeacoQC_Wrapped()`. Main edit will be passing in arguments to `flow_auto_qc`, and handing off the generated outputs to our "Checks" variable. 
 :::
 :::
 
@@ -2657,7 +2660,7 @@ This is similarly the case for flowAI
 
 ---
 
-[CytoBytes: Cleaning Up Your Cytometry Data with PeacoQC](https://youtu.be/owHU2Dhx4l8?si=K7LXh_Lyn2MnLOa0) has a short-form video on PeacoQC, with Wes Wilson doing his best Veronica Explains head tilts. 
+[CytoBytes: Cleaning Up Your Cytometry Data with PeacoQC](https://youtu.be/owHU2Dhx4l8?si=K7LXh_Lyn2MnLOa0) has a short-form video on PeacoQC, with Wes Wilson doing his best Veronica Explains impression. 
 
 ---
 

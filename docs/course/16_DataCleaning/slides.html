@@ -1343,6 +1343,30 @@ Alexa Fluor 647-A        APC-R700-A      Zombie NIR-A    APC-Fire 750-A
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>Checks <span class="ot">&lt;-</span> <span class="fu">PeacoQC</span>(<span class="at">ff=</span>FlowSet[[<span class="dv">1</span>]], <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
 <span id="cb30-2"><a aria-label="2"></a> <span class="at">name_directory=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
 <span id="cb30-3"><a aria-label="3"></a> <span class="at">determine_good_cells =</span> <span class="st">"all"</span>,  <span class="at">plot=</span><span class="cn">TRUE</span>) <span class="co"># all #MAD #IT</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Starting quality control analysis for INF052_Ctrl_Antibody_Unmixed.fcs</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in FindIncreasingDecreasingChannels(breaks, ff, channels, plot, : There
+seems to be an increasing or decreasing trend in a channel for
+INF052_Ctrl_Antibody_Unmixed.fcs . Please inspect this in the overview figure.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Calculating peaks</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in PeacoQC(ff = FlowSet[[1]], save_fcs = FALSE, name_directory =
+StashHere, : There are not enough bins for a robust isolation tree analysis.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>MAD analysis removed 2.5% of the measurements</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The algorithm removed 2.5% of the measurements</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Plotting the results</code></pre>
+</div>
 </div>
 </div>
 </section>
@@ -1472,7 +1496,7 @@ Alexa Fluor 647-A        APC-R700-A      Zombie NIR-A    APC-Fire 750-A
 <p><strong>.</strong></p>
 </div>
 <div class="callout-content">
-<p>We can also find the flagged channel that resulted in the increasing/decreasing trendline warning we have already encoutnered</p>
+<p>We can also find the flagged channel that resulted in the increasing/decreasing trendline warning we have already encountered</p>
 </div>
 </div>
 </div>
@@ -1504,7 +1528,7 @@ Alexa Fluor 647-A        APC-R700-A      Zombie NIR-A    APC-Fire 750-A
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">class</span>(Checks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a><span class="fu">class</span>(Checks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "list"</code></pre>
 </div>
@@ -1532,7 +1556,7 @@ Alexa Fluor 647-A        APC-R700-A      Zombie NIR-A    APC-Fire 750-A
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="fu">names</span>(Checks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a><span class="fu">names</span>(Checks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Analysis"                   "Channels"                  
  [3] "nr_bins"                    "EventsPerBin"              
@@ -1585,7 +1609,7 @@ Alexa Fluor 647-A        APC-R700-A      Zombie NIR-A    APC-Fire 750-A
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>Checks<span class="sc">$</span>WeirdChannels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>Checks<span class="sc">$</span>WeirdChannels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>$Increasing
 list()
@@ -1622,9 +1646,9 @@ $Changing_channel
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>PeacoQCed <span class="ot">&lt;-</span> Checks<span class="sc">$</span>FinalFF</span>
-<span id="cb37-2"><a aria-label="2"></a></span>
-<span id="cb37-3"><a aria-label="3"></a>PeacoQCed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>PeacoQCed <span class="ot">&lt;-</span> Checks<span class="sc">$</span>FinalFF</span>
+<span id="cb44-2"><a aria-label="2"></a></span>
+<span id="cb44-3"><a aria-label="3"></a>PeacoQCed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>flowFrame object 'V1'
 with 9750 cells and 43 observables:
@@ -1659,7 +1683,7 @@ $P43    Original_ID        NA   9750.00      1.00   9750.00
 <p><strong>.</strong></p>
 </div>
 <div class="callout-content">
-<p>Now that we havesuccessfully run <code>PeacoQC</code> on a single flowFrame, lets re-arrange our previous code to allow us to iterate through the flowSet using the <code>purrr</code> packages <code>walk()</code> function.</p>
+<p>Now that we have successfully run <code>PeacoQC</code> on a single flowFrame, lets re-arrange our previous code to allow us to iterate through the flowSet using the <code>purrr</code> packages <code>walk()</code> function.</p>
 </div>
 </div>
 </div>
@@ -1667,8 +1691,8 @@ $P43    Original_ID        NA   9750.00      1.00   9750.00
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>purrr<span class="sc">::</span><span class="fu">walk</span>(<span class="at">.x=</span>FlowSet, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
-<span id="cb39-2"><a aria-label="2"></a> <span class="at">name_directory=</span>StashHere, <span class="at">channels=</span>TheseMarkers, <span class="at">plot=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>purrr<span class="sc">::</span><span class="fu">walk</span>(<span class="at">.x=</span>FlowSet, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
+<span id="cb46-2"><a aria-label="2"></a> <span class="at">name_directory=</span>StashHere, <span class="at">channels=</span>TheseMarkers, <span class="at">plot=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1734,8 +1758,8 @@ $P43    Original_ID        NA   9750.00      1.00   9750.00
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>purrr<span class="sc">::</span><span class="fu">walk</span>(<span class="at">.x=</span>FlowSet, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">TRUE</span>, <span class="at">suffix_fcs=</span><span class="st">"_PeacoQC"</span>,</span>
-<span id="cb40-2"><a aria-label="2"></a> <span class="at">name_directory=</span>StashHere, <span class="at">channels=</span>TheseMarkers, <span class="at">plot=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>purrr<span class="sc">::</span><span class="fu">walk</span>(<span class="at">.x=</span>FlowSet, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">TRUE</span>, <span class="at">suffix_fcs=</span><span class="st">"_PeacoQC"</span>,</span>
+<span id="cb47-2"><a aria-label="2"></a> <span class="at">name_directory=</span>StashHere, <span class="at">channels=</span>TheseMarkers, <span class="at">plot=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1853,25 +1877,25 @@ $P43    Original_ID        NA   9750.00      1.00   9750.00
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="co">#' Runs PeacoQC, and returns the clean flowFrame</span></span>
-<span id="cb41-2"><a aria-label="2"></a><span class="co">#' </span></span>
-<span id="cb41-3"><a aria-label="3"></a><span class="co">#' @param x A flowFrame object being checked</span></span>
-<span id="cb41-4"><a aria-label="4"></a><span class="co">#' @param TheseMarkers The parameters that will be checked</span></span>
-<span id="cb41-5"><a aria-label="5"></a><span class="co">#' @param StashHere A file path to the location we wnat the</span></span>
-<span id="cb41-6"><a aria-label="6"></a><span class="co">#'  returned objects stored to</span></span>
-<span id="cb41-7"><a aria-label="7"></a><span class="co">#' </span></span>
-<span id="cb41-8"><a aria-label="8"></a><span class="co">#' @importFrom PeacoQC PeacoQC</span></span>
-<span id="cb41-9"><a aria-label="9"></a><span class="co">#' </span></span>
-<span id="cb41-10"><a aria-label="10"></a><span class="co">#' @return A flowFrame object with "bad" events removed</span></span>
-<span id="cb41-11"><a aria-label="11"></a><span class="co">#' </span></span>
-<span id="cb41-12"><a aria-label="12"></a>PeacoQC_Ext <span class="ot">&lt;-</span> <span class="cf">function</span>(x, TheseMarkers, StashHere){</span>
-<span id="cb41-13"><a aria-label="13"></a></span>
-<span id="cb41-14"><a aria-label="14"></a>    Checks <span class="ot">&lt;-</span> <span class="fu">PeacoQC</span>(<span class="at">ff=</span>x, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
-<span id="cb41-15"><a aria-label="15"></a>     <span class="at">name_directory=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb41-16"><a aria-label="16"></a>     <span class="at">determine_good_cells =</span> <span class="st">"all"</span>,  <span class="at">plot=</span><span class="cn">FALSE</span>)</span>
-<span id="cb41-17"><a aria-label="17"></a></span>
-<span id="cb41-18"><a aria-label="18"></a>    TheFlowFrame <span class="ot">&lt;-</span> Checks<span class="sc">$</span>FinalFF</span>
-<span id="cb41-19"><a aria-label="19"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a><span class="co">#' Runs PeacoQC, and returns the clean flowFrame</span></span>
+<span id="cb48-2"><a aria-label="2"></a><span class="co">#' </span></span>
+<span id="cb48-3"><a aria-label="3"></a><span class="co">#' @param x A flowFrame object being checked</span></span>
+<span id="cb48-4"><a aria-label="4"></a><span class="co">#' @param TheseMarkers The parameters that will be checked</span></span>
+<span id="cb48-5"><a aria-label="5"></a><span class="co">#' @param StashHere A file path to the location we wnat the</span></span>
+<span id="cb48-6"><a aria-label="6"></a><span class="co">#'  returned objects stored to</span></span>
+<span id="cb48-7"><a aria-label="7"></a><span class="co">#' </span></span>
+<span id="cb48-8"><a aria-label="8"></a><span class="co">#' @importFrom PeacoQC PeacoQC</span></span>
+<span id="cb48-9"><a aria-label="9"></a><span class="co">#' </span></span>
+<span id="cb48-10"><a aria-label="10"></a><span class="co">#' @return A flowFrame object with "bad" events removed</span></span>
+<span id="cb48-11"><a aria-label="11"></a><span class="co">#' </span></span>
+<span id="cb48-12"><a aria-label="12"></a>PeacoQC_Ext <span class="ot">&lt;-</span> <span class="cf">function</span>(x, TheseMarkers, StashHere){</span>
+<span id="cb48-13"><a aria-label="13"></a></span>
+<span id="cb48-14"><a aria-label="14"></a>    Checks <span class="ot">&lt;-</span> <span class="fu">PeacoQC</span>(<span class="at">ff=</span>x, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
+<span id="cb48-15"><a aria-label="15"></a>     <span class="at">name_directory=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb48-16"><a aria-label="16"></a>     <span class="at">determine_good_cells =</span> <span class="st">"all"</span>,  <span class="at">plot=</span><span class="cn">FALSE</span>)</span>
+<span id="cb48-17"><a aria-label="17"></a></span>
+<span id="cb48-18"><a aria-label="18"></a>    TheFlowFrame <span class="ot">&lt;-</span> Checks<span class="sc">$</span>FinalFF</span>
+<span id="cb48-19"><a aria-label="19"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1896,9 +1920,9 @@ $P43    Original_ID        NA   9750.00      1.00   9750.00
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>PeacoQCed <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>FlowSet, <span class="at">.f=</span>PeacoQC_Ext,</span>
-<span id="cb42-2"><a aria-label="2"></a> <span class="at">TheseMarkers=</span>TheseMarkers, StashHere)</span>
-<span id="cb42-3"><a aria-label="3"></a>PeacoQCed <span class="ot">&lt;-</span> <span class="fu">flowSet</span>(PeacoQCed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>PeacoQCed <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>FlowSet, <span class="at">.f=</span>PeacoQC_Ext,</span>
+<span id="cb49-2"><a aria-label="2"></a> <span class="at">TheseMarkers=</span>TheseMarkers, StashHere)</span>
+<span id="cb49-3"><a aria-label="3"></a>PeacoQCed <span class="ot">&lt;-</span> <span class="fu">flowSet</span>(PeacoQCed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1923,9 +1947,9 @@ $P43    Original_ID        NA   9750.00      1.00   9750.00
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>inv_trans <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(TheGatingSet[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb43-2"><a aria-label="2"></a>inv_tl <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(inv_trans), inv_trans)</span>
-<span id="cb43-3"><a aria-label="3"></a>PeacoQCed <span class="ot">&lt;-</span> <span class="fu">transform</span>(PeacoQCed, inv_tl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>inv_trans <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(TheGatingSet[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb50-2"><a aria-label="2"></a>inv_tl <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(inv_trans), inv_trans)</span>
+<span id="cb50-3"><a aria-label="3"></a>PeacoQCed <span class="ot">&lt;-</span> <span class="fu">transform</span>(PeacoQCed, inv_tl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1951,8 +1975,8 @@ $P43    Original_ID        NA   9750.00      1.00   9750.00
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a><span class="fu">pData</span>(PeacoQCed) <span class="ot">&lt;-</span> pd</span>
-<span id="cb44-2"><a aria-label="2"></a><span class="fu">pData</span>(PeacoQCed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">pData</span>(PeacoQCed) <span class="ot">&lt;-</span> pd</span>
+<span id="cb51-2"><a aria-label="2"></a><span class="fu">pData</span>(PeacoQCed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                                 name
 V1   INF052_Ctrl_Antibody_Unmixed.fcs
@@ -1984,7 +2008,7 @@ V4  ND050_v1_PMA_Antibody_Unmixed.fcs</code></pre>
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>PeacoQCed[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>PeacoQCed[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>flowFrame object 'V1'
 with 9750 cells and 43 observables:
@@ -2046,20 +2070,20 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a><span class="co">#' Corrects the flowFrame name to match that in the metadata</span></span>
-<span id="cb48-2"><a aria-label="2"></a><span class="co">#' </span></span>
-<span id="cb48-3"><a aria-label="3"></a><span class="co">#' @param fs The flowSet object</span></span>
-<span id="cb48-4"><a aria-label="4"></a><span class="co">#' @param columnname The pData columnname being used to rename the respective flowFrame</span></span>
-<span id="cb48-5"><a aria-label="5"></a><span class="co">#' </span></span>
-<span id="cb48-6"><a aria-label="6"></a><span class="co">#' @importFrom flowCore pData</span></span>
-<span id="cb48-7"><a aria-label="7"></a><span class="co">#' </span></span>
-<span id="cb48-8"><a aria-label="8"></a><span class="co">#' @return A flowSet with properly named flowFrames. </span></span>
-<span id="cb48-9"><a aria-label="9"></a><span class="co">#' </span></span>
-<span id="cb48-10"><a aria-label="10"></a>GUID_Update <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, <span class="at">columnname =</span> <span class="st">"name"</span>) {</span>
-<span id="cb48-11"><a aria-label="11"></a>  TheName <span class="ot">&lt;-</span> <span class="fu">pData</span>(fs)[[columnname]]</span>
-<span id="cb48-12"><a aria-label="12"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(TheName) <span class="sc">==</span> <span class="fu">length</span>(fs))</span>
-<span id="cb48-13"><a aria-label="13"></a>  <span class="fu">return</span>(TheName)</span>
-<span id="cb48-14"><a aria-label="14"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="co">#' Corrects the flowFrame name to match that in the metadata</span></span>
+<span id="cb55-2"><a aria-label="2"></a><span class="co">#' </span></span>
+<span id="cb55-3"><a aria-label="3"></a><span class="co">#' @param fs The flowSet object</span></span>
+<span id="cb55-4"><a aria-label="4"></a><span class="co">#' @param columnname The pData columnname being used to rename the respective flowFrame</span></span>
+<span id="cb55-5"><a aria-label="5"></a><span class="co">#' </span></span>
+<span id="cb55-6"><a aria-label="6"></a><span class="co">#' @importFrom flowCore pData</span></span>
+<span id="cb55-7"><a aria-label="7"></a><span class="co">#' </span></span>
+<span id="cb55-8"><a aria-label="8"></a><span class="co">#' @return A flowSet with properly named flowFrames. </span></span>
+<span id="cb55-9"><a aria-label="9"></a><span class="co">#' </span></span>
+<span id="cb55-10"><a aria-label="10"></a>GUID_Update <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, <span class="at">columnname =</span> <span class="st">"name"</span>) {</span>
+<span id="cb55-11"><a aria-label="11"></a>  TheName <span class="ot">&lt;-</span> <span class="fu">pData</span>(fs)[[columnname]]</span>
+<span id="cb55-12"><a aria-label="12"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(TheName) <span class="sc">==</span> <span class="fu">length</span>(fs))</span>
+<span id="cb55-13"><a aria-label="13"></a>  <span class="fu">return</span>(TheName)</span>
+<span id="cb55-14"><a aria-label="14"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2104,31 +2128,31 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="co">#' Corrects the flowFrame name to match that in the metadata</span></span>
-<span id="cb49-2"><a aria-label="2"></a><span class="co">#' </span></span>
-<span id="cb49-3"><a aria-label="3"></a><span class="co">#' @param fs The flowSet object</span></span>
-<span id="cb49-4"><a aria-label="4"></a><span class="co">#' @param columnname The pData columnname being used to rename the respective flowFrame</span></span>
-<span id="cb49-5"><a aria-label="5"></a><span class="co">#' </span></span>
-<span id="cb49-6"><a aria-label="6"></a><span class="co">#' @importFrom flowCore pData keyword identifier</span></span>
-<span id="cb49-7"><a aria-label="7"></a><span class="co">#' </span></span>
-<span id="cb49-8"><a aria-label="8"></a><span class="co">#' @return A flowSet with properly named flowFrames. </span></span>
-<span id="cb49-9"><a aria-label="9"></a><span class="co">#' </span></span>
-<span id="cb49-10"><a aria-label="10"></a>GUID_Update <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, <span class="at">columnname =</span> <span class="st">"name"</span>) {</span>
-<span id="cb49-11"><a aria-label="11"></a>  TheName <span class="ot">&lt;-</span> <span class="fu">pData</span>(fs)[[columnname]]</span>
-<span id="cb49-12"><a aria-label="12"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(TheName) <span class="sc">==</span> <span class="fu">length</span>(fs))</span>
-<span id="cb49-13"><a aria-label="13"></a></span>
-<span id="cb49-14"><a aria-label="14"></a>  NewFrames <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_along</span>(fs), <span class="cf">function</span>(i) {</span>
-<span id="cb49-15"><a aria-label="15"></a>    ff <span class="ot">&lt;-</span> fs[[i]]                                  </span>
-<span id="cb49-16"><a aria-label="16"></a>    kw <span class="ot">&lt;-</span> <span class="fu">keyword</span>(ff)</span>
-<span id="cb49-17"><a aria-label="17"></a>    kw[[<span class="st">"GUID"</span>]]     <span class="ot">&lt;-</span> TheName[i]</span>
-<span id="cb49-18"><a aria-label="18"></a>    kw[[<span class="st">"FILENAME"</span>]] <span class="ot">&lt;-</span> TheName[i]</span>
-<span id="cb49-19"><a aria-label="19"></a>    <span class="fu">keyword</span>(ff) <span class="ot">&lt;-</span> kw</span>
-<span id="cb49-20"><a aria-label="20"></a>    <span class="fu">identifier</span>(ff) <span class="ot">&lt;-</span> TheName[i] </span>
-<span id="cb49-21"><a aria-label="21"></a>    ff</span>
-<span id="cb49-22"><a aria-label="22"></a>  })</span>
-<span id="cb49-23"><a aria-label="23"></a></span>
-<span id="cb49-24"><a aria-label="24"></a> <span class="fu">return</span>(NewFrames)</span>
-<span id="cb49-25"><a aria-label="25"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a><span class="co">#' Corrects the flowFrame name to match that in the metadata</span></span>
+<span id="cb56-2"><a aria-label="2"></a><span class="co">#' </span></span>
+<span id="cb56-3"><a aria-label="3"></a><span class="co">#' @param fs The flowSet object</span></span>
+<span id="cb56-4"><a aria-label="4"></a><span class="co">#' @param columnname The pData columnname being used to rename the respective flowFrame</span></span>
+<span id="cb56-5"><a aria-label="5"></a><span class="co">#' </span></span>
+<span id="cb56-6"><a aria-label="6"></a><span class="co">#' @importFrom flowCore pData keyword identifier</span></span>
+<span id="cb56-7"><a aria-label="7"></a><span class="co">#' </span></span>
+<span id="cb56-8"><a aria-label="8"></a><span class="co">#' @return A flowSet with properly named flowFrames. </span></span>
+<span id="cb56-9"><a aria-label="9"></a><span class="co">#' </span></span>
+<span id="cb56-10"><a aria-label="10"></a>GUID_Update <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, <span class="at">columnname =</span> <span class="st">"name"</span>) {</span>
+<span id="cb56-11"><a aria-label="11"></a>  TheName <span class="ot">&lt;-</span> <span class="fu">pData</span>(fs)[[columnname]]</span>
+<span id="cb56-12"><a aria-label="12"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(TheName) <span class="sc">==</span> <span class="fu">length</span>(fs))</span>
+<span id="cb56-13"><a aria-label="13"></a></span>
+<span id="cb56-14"><a aria-label="14"></a>  NewFrames <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_along</span>(fs), <span class="cf">function</span>(i) {</span>
+<span id="cb56-15"><a aria-label="15"></a>    ff <span class="ot">&lt;-</span> fs[[i]]                                  </span>
+<span id="cb56-16"><a aria-label="16"></a>    kw <span class="ot">&lt;-</span> <span class="fu">keyword</span>(ff)</span>
+<span id="cb56-17"><a aria-label="17"></a>    kw[[<span class="st">"GUID"</span>]]     <span class="ot">&lt;-</span> TheName[i]</span>
+<span id="cb56-18"><a aria-label="18"></a>    kw[[<span class="st">"FILENAME"</span>]] <span class="ot">&lt;-</span> TheName[i]</span>
+<span id="cb56-19"><a aria-label="19"></a>    <span class="fu">keyword</span>(ff) <span class="ot">&lt;-</span> kw</span>
+<span id="cb56-20"><a aria-label="20"></a>    <span class="fu">identifier</span>(ff) <span class="ot">&lt;-</span> TheName[i] </span>
+<span id="cb56-21"><a aria-label="21"></a>    ff</span>
+<span id="cb56-22"><a aria-label="22"></a>  })</span>
+<span id="cb56-23"><a aria-label="23"></a></span>
+<span id="cb56-24"><a aria-label="24"></a> <span class="fu">return</span>(NewFrames)</span>
+<span id="cb56-25"><a aria-label="25"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2153,39 +2177,39 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a><span class="co">#' Corrects the flowFrame name to match that in the metadata</span></span>
-<span id="cb50-2"><a aria-label="2"></a><span class="co">#' </span></span>
-<span id="cb50-3"><a aria-label="3"></a><span class="co">#' @param fs The flowSet object</span></span>
-<span id="cb50-4"><a aria-label="4"></a><span class="co">#' @param columnname The pData columnname being used to rename the respective flowFrame</span></span>
-<span id="cb50-5"><a aria-label="5"></a><span class="co">#' </span></span>
-<span id="cb50-6"><a aria-label="6"></a><span class="co">#' @importFrom flowCore pData keyword identifier flowSet</span></span>
-<span id="cb50-7"><a aria-label="7"></a><span class="co">#' </span></span>
-<span id="cb50-8"><a aria-label="8"></a><span class="co">#' @return A flowSet with properly named flowFrames. </span></span>
-<span id="cb50-9"><a aria-label="9"></a><span class="co">#' </span></span>
-<span id="cb50-10"><a aria-label="10"></a>GUID_Update <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, <span class="at">columnname =</span> <span class="st">"name"</span>) {</span>
-<span id="cb50-11"><a aria-label="11"></a>  TheName <span class="ot">&lt;-</span> <span class="fu">pData</span>(fs)[[columnname]]</span>
-<span id="cb50-12"><a aria-label="12"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(TheName) <span class="sc">==</span> <span class="fu">length</span>(fs))</span>
-<span id="cb50-13"><a aria-label="13"></a></span>
-<span id="cb50-14"><a aria-label="14"></a>  NewFrames <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_along</span>(fs), <span class="cf">function</span>(i) {</span>
-<span id="cb50-15"><a aria-label="15"></a>    ff <span class="ot">&lt;-</span> fs[[i]]                                  </span>
-<span id="cb50-16"><a aria-label="16"></a>    kw <span class="ot">&lt;-</span> <span class="fu">keyword</span>(ff)</span>
-<span id="cb50-17"><a aria-label="17"></a>    kw[[<span class="st">"GUID"</span>]]     <span class="ot">&lt;-</span> TheName[i]</span>
-<span id="cb50-18"><a aria-label="18"></a>    kw[[<span class="st">"FILENAME"</span>]] <span class="ot">&lt;-</span> TheName[i]</span>
-<span id="cb50-19"><a aria-label="19"></a>    <span class="fu">keyword</span>(ff) <span class="ot">&lt;-</span> kw</span>
-<span id="cb50-20"><a aria-label="20"></a>    <span class="fu">identifier</span>(ff) <span class="ot">&lt;-</span> TheName[i] </span>
-<span id="cb50-21"><a aria-label="21"></a>    ff</span>
-<span id="cb50-22"><a aria-label="22"></a>  })</span>
-<span id="cb50-23"><a aria-label="23"></a></span>
-<span id="cb50-24"><a aria-label="24"></a>  <span class="fu">names</span>(NewFrames) <span class="ot">&lt;-</span> TheName</span>
-<span id="cb50-25"><a aria-label="25"></a>  NewSet <span class="ot">&lt;-</span> <span class="fu">flowSet</span>(NewFrames)</span>
-<span id="cb50-26"><a aria-label="26"></a>  <span class="fu">sampleNames</span>(NewSet) <span class="ot">&lt;-</span> TheName </span>
-<span id="cb50-27"><a aria-label="27"></a>  pd <span class="ot">&lt;-</span> <span class="fu">pData</span>(fs)</span>
-<span id="cb50-28"><a aria-label="28"></a>  <span class="fu">rownames</span>(pd) <span class="ot">&lt;-</span> TheName</span>
-<span id="cb50-29"><a aria-label="29"></a>  pd[[columnname]] <span class="ot">&lt;-</span> TheName</span>
-<span id="cb50-30"><a aria-label="30"></a>  <span class="fu">pData</span>(NewSet) <span class="ot">&lt;-</span> pd</span>
-<span id="cb50-31"><a aria-label="31"></a></span>
-<span id="cb50-32"><a aria-label="32"></a>  <span class="fu">return</span>(NewSet)</span>
-<span id="cb50-33"><a aria-label="33"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a><span class="co">#' Corrects the flowFrame name to match that in the metadata</span></span>
+<span id="cb57-2"><a aria-label="2"></a><span class="co">#' </span></span>
+<span id="cb57-3"><a aria-label="3"></a><span class="co">#' @param fs The flowSet object</span></span>
+<span id="cb57-4"><a aria-label="4"></a><span class="co">#' @param columnname The pData columnname being used to rename the respective flowFrame</span></span>
+<span id="cb57-5"><a aria-label="5"></a><span class="co">#' </span></span>
+<span id="cb57-6"><a aria-label="6"></a><span class="co">#' @importFrom flowCore pData keyword identifier flowSet</span></span>
+<span id="cb57-7"><a aria-label="7"></a><span class="co">#' </span></span>
+<span id="cb57-8"><a aria-label="8"></a><span class="co">#' @return A flowSet with properly named flowFrames. </span></span>
+<span id="cb57-9"><a aria-label="9"></a><span class="co">#' </span></span>
+<span id="cb57-10"><a aria-label="10"></a>GUID_Update <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, <span class="at">columnname =</span> <span class="st">"name"</span>) {</span>
+<span id="cb57-11"><a aria-label="11"></a>  TheName <span class="ot">&lt;-</span> <span class="fu">pData</span>(fs)[[columnname]]</span>
+<span id="cb57-12"><a aria-label="12"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(TheName) <span class="sc">==</span> <span class="fu">length</span>(fs))</span>
+<span id="cb57-13"><a aria-label="13"></a></span>
+<span id="cb57-14"><a aria-label="14"></a>  NewFrames <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_along</span>(fs), <span class="cf">function</span>(i) {</span>
+<span id="cb57-15"><a aria-label="15"></a>    ff <span class="ot">&lt;-</span> fs[[i]]                                  </span>
+<span id="cb57-16"><a aria-label="16"></a>    kw <span class="ot">&lt;-</span> <span class="fu">keyword</span>(ff)</span>
+<span id="cb57-17"><a aria-label="17"></a>    kw[[<span class="st">"GUID"</span>]]     <span class="ot">&lt;-</span> TheName[i]</span>
+<span id="cb57-18"><a aria-label="18"></a>    kw[[<span class="st">"FILENAME"</span>]] <span class="ot">&lt;-</span> TheName[i]</span>
+<span id="cb57-19"><a aria-label="19"></a>    <span class="fu">keyword</span>(ff) <span class="ot">&lt;-</span> kw</span>
+<span id="cb57-20"><a aria-label="20"></a>    <span class="fu">identifier</span>(ff) <span class="ot">&lt;-</span> TheName[i] </span>
+<span id="cb57-21"><a aria-label="21"></a>    ff</span>
+<span id="cb57-22"><a aria-label="22"></a>  })</span>
+<span id="cb57-23"><a aria-label="23"></a></span>
+<span id="cb57-24"><a aria-label="24"></a>  <span class="fu">names</span>(NewFrames) <span class="ot">&lt;-</span> TheName</span>
+<span id="cb57-25"><a aria-label="25"></a>  NewSet <span class="ot">&lt;-</span> <span class="fu">flowSet</span>(NewFrames)</span>
+<span id="cb57-26"><a aria-label="26"></a>  <span class="fu">sampleNames</span>(NewSet) <span class="ot">&lt;-</span> TheName </span>
+<span id="cb57-27"><a aria-label="27"></a>  pd <span class="ot">&lt;-</span> <span class="fu">pData</span>(fs)</span>
+<span id="cb57-28"><a aria-label="28"></a>  <span class="fu">rownames</span>(pd) <span class="ot">&lt;-</span> TheName</span>
+<span id="cb57-29"><a aria-label="29"></a>  pd[[columnname]] <span class="ot">&lt;-</span> TheName</span>
+<span id="cb57-30"><a aria-label="30"></a>  <span class="fu">pData</span>(NewSet) <span class="ot">&lt;-</span> pd</span>
+<span id="cb57-31"><a aria-label="31"></a></span>
+<span id="cb57-32"><a aria-label="32"></a>  <span class="fu">return</span>(NewSet)</span>
+<span id="cb57-33"><a aria-label="33"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2210,7 +2234,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">pData</span>(PeacoQCed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a><span class="fu">pData</span>(PeacoQCed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                                 name
 V1   INF052_Ctrl_Antibody_Unmixed.fcs
@@ -2225,7 +2249,7 @@ V4  ND050_v1_PMA_Antibody_Unmixed.fcs</code></pre>
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>PeacoQCed[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a>PeacoQCed[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>flowFrame object 'V1'
 with 9750 cells and 43 observables:
@@ -2267,9 +2291,9 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a>PeacoQCed2 <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>PeacoQCed)</span>
-<span id="cb55-2"><a aria-label="2"></a></span>
-<span id="cb55-3"><a aria-label="3"></a><span class="fu">pData</span>(PeacoQCed2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-label="1"></a>PeacoQCed2 <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>PeacoQCed)</span>
+<span id="cb62-2"><a aria-label="2"></a></span>
+<span id="cb62-3"><a aria-label="3"></a><span class="fu">pData</span>(PeacoQCed2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                                                                 name
 INF052_Ctrl_Antibody_Unmixed.fcs     INF052_Ctrl_Antibody_Unmixed.fcs
@@ -2284,7 +2308,7 @@ ND050_v1_PMA_Antibody_Unmixed.fcs   ND050_v1_PMA_Antibody_Unmixed.fcs</code></pr
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a>PeacoQCed2[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a>PeacoQCed2[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>flowFrame object 'INF052_Ctrl_Antibody_Unmixed.fcs'
 with 9750 cells and 43 observables:
@@ -2347,10 +2371,10 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a>PeacoQCedFiles <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>PeacoQCed2,</span>
-<span id="cb59-2"><a aria-label="2"></a> <span class="at">subset=</span><span class="st">"root"</span>, <span class="at">.f=</span>Downsampling, <span class="at">DownsampleCount=</span><span class="dv">10000000</span>,</span>
-<span id="cb59-3"><a aria-label="3"></a> <span class="at">addon=</span><span class="st">"PeacoQC"</span>, <span class="at">returnType=</span><span class="st">"fcs"</span>, <span class="at">StorageLocation=</span>StashHere,</span>
-<span id="cb59-4"><a aria-label="4"></a> <span class="at">inverse.transform=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a aria-label="1"></a>PeacoQCedFiles <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>PeacoQCed2,</span>
+<span id="cb66-2"><a aria-label="2"></a> <span class="at">subset=</span><span class="st">"root"</span>, <span class="at">.f=</span>Downsampling, <span class="at">DownsampleCount=</span><span class="dv">10000000</span>,</span>
+<span id="cb66-3"><a aria-label="3"></a> <span class="at">addon=</span><span class="st">"PeacoQC"</span>, <span class="at">returnType=</span><span class="st">"fcs"</span>, <span class="at">StorageLocation=</span>StashHere,</span>
+<span id="cb66-4"><a aria-label="4"></a> <span class="at">inverse.transform=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2470,40 +2494,40 @@ $P43    Original_ID        NA   9750.00         1      9750
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a><span class="co">#' Wrapper function for PeacoQC</span></span>
-<span id="cb60-2"><a aria-label="2"></a><span class="co">#' </span></span>
-<span id="cb60-3"><a aria-label="3"></a><span class="co">#' @param fs Our flowSet object</span></span>
-<span id="cb60-4"><a aria-label="4"></a><span class="co">#' @param outpath Our desired storage location</span></span>
-<span id="cb60-5"><a aria-label="5"></a><span class="co">#' @param channels The parameters we want to check</span></span>
-<span id="cb60-6"><a aria-label="6"></a><span class="co">#' @param method The PeacoQC method we want to run, options are "all", "MAD", "IT"</span></span>
-<span id="cb60-7"><a aria-label="7"></a><span class="co">#' @param previousGS Our previous GS object</span></span>
-<span id="cb60-8"><a aria-label="8"></a><span class="co">#' @param step PeacoQC default is 500</span></span>
-<span id="cb60-9"><a aria-label="9"></a><span class="co">#' @param MAD PeacoQC default is 6</span></span>
-<span id="cb60-10"><a aria-label="10"></a><span class="co">#' @param IT_limit PeacoQC default is 0.55</span></span>
-<span id="cb60-11"><a aria-label="11"></a><span class="co">#' @param consecutive_bins PeacoQC default is 5</span></span>
-<span id="cb60-12"><a aria-label="12"></a><span class="co">#' </span></span>
-<span id="cb60-13"><a aria-label="13"></a><span class="co">#' @importFrom flowWorkspace gh_get_transformations transformList transform</span></span>
-<span id="cb60-14"><a aria-label="14"></a><span class="co">#'  GatingSet</span></span>
-<span id="cb60-15"><a aria-label="15"></a><span class="co">#' </span></span>
-<span id="cb60-16"><a aria-label="16"></a><span class="co">#' </span></span>
-<span id="cb60-17"><a aria-label="17"></a>PeacoQC_Wrapped <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, outpath, channels,</span>
-<span id="cb60-18"><a aria-label="18"></a> <span class="at">method=</span><span class="st">"all"</span>, previousGS, <span class="at">step=</span><span class="dv">500</span>, <span class="at">MAD=</span><span class="dv">6</span>, <span class="at">IT_limit=</span><span class="fl">0.55</span>,</span>
-<span id="cb60-19"><a aria-label="19"></a> <span class="at">consecutive_bins=</span><span class="dv">5</span>){</span>
-<span id="cb60-20"><a aria-label="20"></a></span>
-<span id="cb60-21"><a aria-label="21"></a>    <span class="co"># Runs PeacoQC, returns the list</span></span>
-<span id="cb60-22"><a aria-label="22"></a>    Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>fs, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
-<span id="cb60-23"><a aria-label="23"></a>        <span class="at">name_directory=</span>outpath, <span class="at">channels=</span>channels,</span>
-<span id="cb60-24"><a aria-label="24"></a>        <span class="at">determine_good_cells =</span> method,  <span class="at">plot=</span><span class="cn">FALSE</span>, <span class="at">step=</span>step, </span>
-<span id="cb60-25"><a aria-label="25"></a>        <span class="at">MAD =</span> MAD, <span class="at">IT_limit=</span>IT_limit,</span>
-<span id="cb60-26"><a aria-label="26"></a>        <span class="at">consecutive_bins=</span>consecutive_bins)</span>
-<span id="cb60-27"><a aria-label="27"></a></span>
-<span id="cb60-28"><a aria-label="28"></a>    <span class="co"># Reverses the Transformation, assembles into a new GatingSet</span></span>
-<span id="cb60-29"><a aria-label="29"></a>    TheInverseTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb60-30"><a aria-label="30"></a>    InverseTransformList <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(TheInverseTransform), TheInverseTransform)</span>
-<span id="cb60-31"><a aria-label="31"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">transform</span>(fs, InverseTransformList)</span>
-<span id="cb60-32"><a aria-label="32"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>Raw_FS)</span>
-<span id="cb60-33"><a aria-label="33"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">GatingSet</span>(Raw_FS)</span>
-<span id="cb60-34"><a aria-label="34"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a aria-label="1"></a><span class="co">#' Wrapper function for PeacoQC</span></span>
+<span id="cb67-2"><a aria-label="2"></a><span class="co">#' </span></span>
+<span id="cb67-3"><a aria-label="3"></a><span class="co">#' @param fs Our flowSet object</span></span>
+<span id="cb67-4"><a aria-label="4"></a><span class="co">#' @param outpath Our desired storage location</span></span>
+<span id="cb67-5"><a aria-label="5"></a><span class="co">#' @param channels The parameters we want to check</span></span>
+<span id="cb67-6"><a aria-label="6"></a><span class="co">#' @param method The PeacoQC method we want to run, options are "all", "MAD", "IT"</span></span>
+<span id="cb67-7"><a aria-label="7"></a><span class="co">#' @param previousGS Our previous GS object</span></span>
+<span id="cb67-8"><a aria-label="8"></a><span class="co">#' @param step PeacoQC default is 500</span></span>
+<span id="cb67-9"><a aria-label="9"></a><span class="co">#' @param MAD PeacoQC default is 6</span></span>
+<span id="cb67-10"><a aria-label="10"></a><span class="co">#' @param IT_limit PeacoQC default is 0.55</span></span>
+<span id="cb67-11"><a aria-label="11"></a><span class="co">#' @param consecutive_bins PeacoQC default is 5</span></span>
+<span id="cb67-12"><a aria-label="12"></a><span class="co">#' </span></span>
+<span id="cb67-13"><a aria-label="13"></a><span class="co">#' @importFrom flowWorkspace gh_get_transformations transformList transform</span></span>
+<span id="cb67-14"><a aria-label="14"></a><span class="co">#'  GatingSet</span></span>
+<span id="cb67-15"><a aria-label="15"></a><span class="co">#' </span></span>
+<span id="cb67-16"><a aria-label="16"></a><span class="co">#' </span></span>
+<span id="cb67-17"><a aria-label="17"></a>PeacoQC_Wrapped <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, outpath, channels,</span>
+<span id="cb67-18"><a aria-label="18"></a> <span class="at">method=</span><span class="st">"all"</span>, previousGS, <span class="at">step=</span><span class="dv">500</span>, <span class="at">MAD=</span><span class="dv">6</span>, <span class="at">IT_limit=</span><span class="fl">0.55</span>,</span>
+<span id="cb67-19"><a aria-label="19"></a> <span class="at">consecutive_bins=</span><span class="dv">5</span>){</span>
+<span id="cb67-20"><a aria-label="20"></a></span>
+<span id="cb67-21"><a aria-label="21"></a>    <span class="co"># Runs PeacoQC, returns the list</span></span>
+<span id="cb67-22"><a aria-label="22"></a>    Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>fs, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
+<span id="cb67-23"><a aria-label="23"></a>        <span class="at">name_directory=</span>outpath, <span class="at">channels=</span>channels,</span>
+<span id="cb67-24"><a aria-label="24"></a>        <span class="at">determine_good_cells =</span> method,  <span class="at">plot=</span><span class="cn">FALSE</span>, <span class="at">step=</span>step, </span>
+<span id="cb67-25"><a aria-label="25"></a>        <span class="at">MAD =</span> MAD, <span class="at">IT_limit=</span>IT_limit,</span>
+<span id="cb67-26"><a aria-label="26"></a>        <span class="at">consecutive_bins=</span>consecutive_bins)</span>
+<span id="cb67-27"><a aria-label="27"></a></span>
+<span id="cb67-28"><a aria-label="28"></a>    <span class="co"># Reverses the Transformation, assembles into a new GatingSet</span></span>
+<span id="cb67-29"><a aria-label="29"></a>    TheInverseTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb67-30"><a aria-label="30"></a>    InverseTransformList <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(TheInverseTransform), TheInverseTransform)</span>
+<span id="cb67-31"><a aria-label="31"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">transform</span>(fs, InverseTransformList)</span>
+<span id="cb67-32"><a aria-label="32"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>Raw_FS)</span>
+<span id="cb67-33"><a aria-label="33"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">GatingSet</span>(Raw_FS)</span>
+<span id="cb67-34"><a aria-label="34"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -2534,46 +2558,46 @@ $P43    Original_ID        NA   9750.00         1      9750
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a><span class="co">#' Wrapper function for PeacoQC</span></span>
-<span id="cb61-2"><a aria-label="2"></a><span class="co">#' </span></span>
-<span id="cb61-3"><a aria-label="3"></a><span class="co">#' @param fs Our flowSet object</span></span>
-<span id="cb61-4"><a aria-label="4"></a><span class="co">#' @param outpath Our desired storage location</span></span>
-<span id="cb61-5"><a aria-label="5"></a><span class="co">#' @param channels The parameters we want to check</span></span>
-<span id="cb61-6"><a aria-label="6"></a><span class="co">#' @param method The PeacoQC method we want to run, options are "all", "MAD", "IT"</span></span>
-<span id="cb61-7"><a aria-label="7"></a><span class="co">#' @param previousGS Our previous GS object</span></span>
-<span id="cb61-8"><a aria-label="8"></a><span class="co">#' @param step PeacoQC default is 500</span></span>
-<span id="cb61-9"><a aria-label="9"></a><span class="co">#' @param MAD PeacoQC default is 6</span></span>
-<span id="cb61-10"><a aria-label="10"></a><span class="co">#' @param IT_limit PeacoQC default is 0.55</span></span>
-<span id="cb61-11"><a aria-label="11"></a><span class="co">#' @param consecutive_bins PeacoQC default is 5</span></span>
-<span id="cb61-12"><a aria-label="12"></a><span class="co">#' </span></span>
-<span id="cb61-13"><a aria-label="13"></a><span class="co">#' @importFrom flowWorkspace gh_get_transformations transformList transform</span></span>
-<span id="cb61-14"><a aria-label="14"></a><span class="co">#'  GatingSet</span></span>
-<span id="cb61-15"><a aria-label="15"></a><span class="co">#' </span></span>
-<span id="cb61-16"><a aria-label="16"></a><span class="co">#' </span></span>
-<span id="cb61-17"><a aria-label="17"></a>PeacoQC_Wrapped <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, outpath, channels,</span>
-<span id="cb61-18"><a aria-label="18"></a> <span class="at">method=</span><span class="st">"all"</span>, previousGS, <span class="at">step=</span><span class="dv">500</span>, <span class="at">MAD=</span><span class="dv">6</span>, <span class="at">IT_limit=</span><span class="fl">0.55</span>,</span>
-<span id="cb61-19"><a aria-label="19"></a> <span class="at">consecutive_bins=</span><span class="dv">5</span>){</span>
-<span id="cb61-20"><a aria-label="20"></a></span>
-<span id="cb61-21"><a aria-label="21"></a>    <span class="co"># Runs PeacoQC, returns the list</span></span>
-<span id="cb61-22"><a aria-label="22"></a>    Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>fs, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
-<span id="cb61-23"><a aria-label="23"></a>        <span class="at">name_directory=</span>outpath, <span class="at">channels=</span>channels,</span>
-<span id="cb61-24"><a aria-label="24"></a>        <span class="at">determine_good_cells =</span> method,  <span class="at">plot=</span><span class="cn">FALSE</span>, <span class="at">step=</span>step, </span>
-<span id="cb61-25"><a aria-label="25"></a>        <span class="at">MAD =</span> MAD, <span class="at">IT_limit=</span>IT_limit,</span>
-<span id="cb61-26"><a aria-label="26"></a>        <span class="at">consecutive_bins=</span>consecutive_bins)</span>
-<span id="cb61-27"><a aria-label="27"></a></span>
-<span id="cb61-28"><a aria-label="28"></a>    <span class="co"># Reverses the Transformation, assembles into a new GatingSet</span></span>
-<span id="cb61-29"><a aria-label="29"></a>    TheInverseTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb61-30"><a aria-label="30"></a>    InverseTransformList <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(TheInverseTransform), TheInverseTransform)</span>
-<span id="cb61-31"><a aria-label="31"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">transform</span>(fs, InverseTransformList)</span>
-<span id="cb61-32"><a aria-label="32"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>Raw_FS)</span>
-<span id="cb61-33"><a aria-label="33"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">GatingSet</span>(Raw_FS)</span>
-<span id="cb61-34"><a aria-label="34"></a></span>
-<span id="cb61-35"><a aria-label="35"></a>    <span class="co"># Retrieves transformations from previousGS, applies to our new GatingSet</span></span>
-<span id="cb61-36"><a aria-label="36"></a></span>
-<span id="cb61-37"><a aria-label="37"></a>    TheTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">only.function =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb61-38"><a aria-label="38"></a>    TheTransformList <span class="ot">&lt;-</span> flowWorkspace<span class="sc">::</span><span class="fu">transformerList</span>(<span class="fu">names</span>(TheTransform), TheTransform)</span>
-<span id="cb61-39"><a aria-label="39"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">transform</span>(NewGatingSet, TheTransformList)</span>
-<span id="cb61-40"><a aria-label="40"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a aria-label="1"></a><span class="co">#' Wrapper function for PeacoQC</span></span>
+<span id="cb68-2"><a aria-label="2"></a><span class="co">#' </span></span>
+<span id="cb68-3"><a aria-label="3"></a><span class="co">#' @param fs Our flowSet object</span></span>
+<span id="cb68-4"><a aria-label="4"></a><span class="co">#' @param outpath Our desired storage location</span></span>
+<span id="cb68-5"><a aria-label="5"></a><span class="co">#' @param channels The parameters we want to check</span></span>
+<span id="cb68-6"><a aria-label="6"></a><span class="co">#' @param method The PeacoQC method we want to run, options are "all", "MAD", "IT"</span></span>
+<span id="cb68-7"><a aria-label="7"></a><span class="co">#' @param previousGS Our previous GS object</span></span>
+<span id="cb68-8"><a aria-label="8"></a><span class="co">#' @param step PeacoQC default is 500</span></span>
+<span id="cb68-9"><a aria-label="9"></a><span class="co">#' @param MAD PeacoQC default is 6</span></span>
+<span id="cb68-10"><a aria-label="10"></a><span class="co">#' @param IT_limit PeacoQC default is 0.55</span></span>
+<span id="cb68-11"><a aria-label="11"></a><span class="co">#' @param consecutive_bins PeacoQC default is 5</span></span>
+<span id="cb68-12"><a aria-label="12"></a><span class="co">#' </span></span>
+<span id="cb68-13"><a aria-label="13"></a><span class="co">#' @importFrom flowWorkspace gh_get_transformations transformList transform</span></span>
+<span id="cb68-14"><a aria-label="14"></a><span class="co">#'  GatingSet</span></span>
+<span id="cb68-15"><a aria-label="15"></a><span class="co">#' </span></span>
+<span id="cb68-16"><a aria-label="16"></a><span class="co">#' </span></span>
+<span id="cb68-17"><a aria-label="17"></a>PeacoQC_Wrapped <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, outpath, channels,</span>
+<span id="cb68-18"><a aria-label="18"></a> <span class="at">method=</span><span class="st">"all"</span>, previousGS, <span class="at">step=</span><span class="dv">500</span>, <span class="at">MAD=</span><span class="dv">6</span>, <span class="at">IT_limit=</span><span class="fl">0.55</span>,</span>
+<span id="cb68-19"><a aria-label="19"></a> <span class="at">consecutive_bins=</span><span class="dv">5</span>){</span>
+<span id="cb68-20"><a aria-label="20"></a></span>
+<span id="cb68-21"><a aria-label="21"></a>    <span class="co"># Runs PeacoQC, returns the list</span></span>
+<span id="cb68-22"><a aria-label="22"></a>    Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>fs, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
+<span id="cb68-23"><a aria-label="23"></a>        <span class="at">name_directory=</span>outpath, <span class="at">channels=</span>channels,</span>
+<span id="cb68-24"><a aria-label="24"></a>        <span class="at">determine_good_cells =</span> method,  <span class="at">plot=</span><span class="cn">FALSE</span>, <span class="at">step=</span>step, </span>
+<span id="cb68-25"><a aria-label="25"></a>        <span class="at">MAD =</span> MAD, <span class="at">IT_limit=</span>IT_limit,</span>
+<span id="cb68-26"><a aria-label="26"></a>        <span class="at">consecutive_bins=</span>consecutive_bins)</span>
+<span id="cb68-27"><a aria-label="27"></a></span>
+<span id="cb68-28"><a aria-label="28"></a>    <span class="co"># Reverses the Transformation, assembles into a new GatingSet</span></span>
+<span id="cb68-29"><a aria-label="29"></a>    TheInverseTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb68-30"><a aria-label="30"></a>    InverseTransformList <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(TheInverseTransform), TheInverseTransform)</span>
+<span id="cb68-31"><a aria-label="31"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">transform</span>(fs, InverseTransformList)</span>
+<span id="cb68-32"><a aria-label="32"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>Raw_FS)</span>
+<span id="cb68-33"><a aria-label="33"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">GatingSet</span>(Raw_FS)</span>
+<span id="cb68-34"><a aria-label="34"></a></span>
+<span id="cb68-35"><a aria-label="35"></a>    <span class="co"># Retrieves transformations from previousGS, applies to our new GatingSet</span></span>
+<span id="cb68-36"><a aria-label="36"></a></span>
+<span id="cb68-37"><a aria-label="37"></a>    TheTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">only.function =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb68-38"><a aria-label="38"></a>    TheTransformList <span class="ot">&lt;-</span> flowWorkspace<span class="sc">::</span><span class="fu">transformerList</span>(<span class="fu">names</span>(TheTransform), TheTransform)</span>
+<span id="cb68-39"><a aria-label="39"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">transform</span>(NewGatingSet, TheTransformList)</span>
+<span id="cb68-40"><a aria-label="40"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -2605,34 +2629,34 @@ $P43    Original_ID        NA   9750.00         1      9750
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-label="1"></a><span class="co">#' Orchestrates the addition of "Good' and "Bad" gates to a GatingSet based</span></span>
-<span id="cb62-2"><a aria-label="2"></a><span class="co">#'  on the PeacoQC outputs</span></span>
-<span id="cb62-3"><a aria-label="3"></a><span class="co">#' </span></span>
-<span id="cb62-4"><a aria-label="4"></a><span class="co">#' @param x The iterated in cytoframe object</span></span>
-<span id="cb62-5"><a aria-label="5"></a><span class="co">#' @param y The PeacoQC output</span></span>
-<span id="cb62-6"><a aria-label="6"></a><span class="co">#' </span></span>
-<span id="cb62-7"><a aria-label="7"></a><span class="co">#' @importFrom flowWorkspace gh_pop_get_data gs_pop_add makeGate </span></span>
-<span id="cb62-8"><a aria-label="8"></a><span class="co">#'  gh_pop_set_indices</span></span>
-<span id="cb62-9"><a aria-label="9"></a><span class="co">#' @importFrom flowCore rectangleGate</span></span>
-<span id="cb62-10"><a aria-label="10"></a><span class="co">#' @importFrom stats setNames</span></span>
-<span id="cb62-11"><a aria-label="11"></a><span class="co">#' </span></span>
-<span id="cb62-12"><a aria-label="12"></a>WrappedInternal <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y){</span>
-<span id="cb62-13"><a aria-label="13"></a>    good <span class="ot">&lt;-</span> <span class="fu">as.logical</span>(y<span class="sc">$</span>GoodCells)</span>
-<span id="cb62-14"><a aria-label="14"></a>    <span class="fu">stopifnot</span>(<span class="fu">length</span>(good) <span class="sc">==</span> <span class="fu">nrow</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>)))</span>
-<span id="cb62-15"><a aria-label="15"></a>    chan <span class="ot">&lt;-</span> <span class="fu">colnames</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>))[<span class="dv">1</span>]</span>
-<span id="cb62-16"><a aria-label="16"></a>    makeGate <span class="ot">&lt;-</span> <span class="cf">function</span>(id){</span>
-<span id="cb62-17"><a aria-label="17"></a>        flowCore<span class="sc">::</span><span class="fu">rectangleGate</span>(<span class="at">filterId =</span> id,</span>
-<span id="cb62-18"><a aria-label="18"></a>            <span class="at">.gate =</span> <span class="fu">setNames</span>(<span class="fu">list</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="cn">Inf</span>)), chan))</span>
-<span id="cb62-19"><a aria-label="19"></a>    }</span>
-<span id="cb62-20"><a aria-label="20"></a></span>
-<span id="cb62-21"><a aria-label="21"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Good"</span>), <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Good"</span>)</span>
-<span id="cb62-22"><a aria-label="22"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Bad"</span>),  <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Bad"</span>)</span>
-<span id="cb62-23"><a aria-label="23"></a></span>
-<span id="cb62-24"><a aria-label="24"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Good"</span>, good)</span>
-<span id="cb62-25"><a aria-label="25"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Bad"</span>, <span class="sc">!</span>good)</span>
-<span id="cb62-26"><a aria-label="26"></a></span>
-<span id="cb62-27"><a aria-label="27"></a>    <span class="fu">invisible</span>(x)</span>
-<span id="cb62-28"><a aria-label="28"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a aria-label="1"></a><span class="co">#' Orchestrates the addition of "Good' and "Bad" gates to a GatingSet based</span></span>
+<span id="cb69-2"><a aria-label="2"></a><span class="co">#'  on the PeacoQC outputs</span></span>
+<span id="cb69-3"><a aria-label="3"></a><span class="co">#' </span></span>
+<span id="cb69-4"><a aria-label="4"></a><span class="co">#' @param x The iterated in cytoframe object</span></span>
+<span id="cb69-5"><a aria-label="5"></a><span class="co">#' @param y The PeacoQC output</span></span>
+<span id="cb69-6"><a aria-label="6"></a><span class="co">#' </span></span>
+<span id="cb69-7"><a aria-label="7"></a><span class="co">#' @importFrom flowWorkspace gh_pop_get_data gs_pop_add makeGate </span></span>
+<span id="cb69-8"><a aria-label="8"></a><span class="co">#'  gh_pop_set_indices</span></span>
+<span id="cb69-9"><a aria-label="9"></a><span class="co">#' @importFrom flowCore rectangleGate</span></span>
+<span id="cb69-10"><a aria-label="10"></a><span class="co">#' @importFrom stats setNames</span></span>
+<span id="cb69-11"><a aria-label="11"></a><span class="co">#' </span></span>
+<span id="cb69-12"><a aria-label="12"></a>WrappedInternal <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y){</span>
+<span id="cb69-13"><a aria-label="13"></a>    good <span class="ot">&lt;-</span> <span class="fu">as.logical</span>(y<span class="sc">$</span>GoodCells)</span>
+<span id="cb69-14"><a aria-label="14"></a>    <span class="fu">stopifnot</span>(<span class="fu">length</span>(good) <span class="sc">==</span> <span class="fu">nrow</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>)))</span>
+<span id="cb69-15"><a aria-label="15"></a>    chan <span class="ot">&lt;-</span> <span class="fu">colnames</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>))[<span class="dv">1</span>]</span>
+<span id="cb69-16"><a aria-label="16"></a>    makeGate <span class="ot">&lt;-</span> <span class="cf">function</span>(id){</span>
+<span id="cb69-17"><a aria-label="17"></a>        flowCore<span class="sc">::</span><span class="fu">rectangleGate</span>(<span class="at">filterId =</span> id,</span>
+<span id="cb69-18"><a aria-label="18"></a>            <span class="at">.gate =</span> <span class="fu">setNames</span>(<span class="fu">list</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="cn">Inf</span>)), chan))</span>
+<span id="cb69-19"><a aria-label="19"></a>    }</span>
+<span id="cb69-20"><a aria-label="20"></a></span>
+<span id="cb69-21"><a aria-label="21"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Good"</span>), <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Good"</span>)</span>
+<span id="cb69-22"><a aria-label="22"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Bad"</span>),  <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Bad"</span>)</span>
+<span id="cb69-23"><a aria-label="23"></a></span>
+<span id="cb69-24"><a aria-label="24"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Good"</span>, good)</span>
+<span id="cb69-25"><a aria-label="25"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Bad"</span>, <span class="sc">!</span>good)</span>
+<span id="cb69-26"><a aria-label="26"></a></span>
+<span id="cb69-27"><a aria-label="27"></a>    <span class="fu">invisible</span>(x)</span>
+<span id="cb69-28"><a aria-label="28"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -2663,56 +2687,56 @@ $P43    Original_ID        NA   9750.00         1      9750
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a aria-label="1"></a><span class="co">#' Wrapper function for PeacoQC</span></span>
-<span id="cb63-2"><a aria-label="2"></a><span class="co">#' </span></span>
-<span id="cb63-3"><a aria-label="3"></a><span class="co">#' @param fs Our flowSet object</span></span>
-<span id="cb63-4"><a aria-label="4"></a><span class="co">#' @param outpath Our desired storage location</span></span>
-<span id="cb63-5"><a aria-label="5"></a><span class="co">#' @param channels The parameters we want to check</span></span>
-<span id="cb63-6"><a aria-label="6"></a><span class="co">#' @param method The PeacoQC method we want to run, options are "all", "MAD", "IT"</span></span>
-<span id="cb63-7"><a aria-label="7"></a><span class="co">#' @param previousGS Our previous GS object</span></span>
-<span id="cb63-8"><a aria-label="8"></a><span class="co">#' @param step PeacoQC default is 500</span></span>
-<span id="cb63-9"><a aria-label="9"></a><span class="co">#' @param MAD PeacoQC default is 6</span></span>
-<span id="cb63-10"><a aria-label="10"></a><span class="co">#' @param IT_limit PeacoQC default is 0.55</span></span>
-<span id="cb63-11"><a aria-label="11"></a><span class="co">#' @param consecutive_bins PeacoQC default is 5</span></span>
-<span id="cb63-12"><a aria-label="12"></a><span class="co">#' @param min_cells Default 150</span></span>
-<span id="cb63-13"><a aria-label="13"></a><span class="co">#' @param max_bins Default 500</span></span>
-<span id="cb63-14"><a aria-label="14"></a><span class="co">#' @param force_IT Default 150</span></span>
-<span id="cb63-15"><a aria-label="15"></a><span class="co">#' </span></span>
-<span id="cb63-16"><a aria-label="16"></a><span class="co">#' @importFrom purrr map walk2</span></span>
-<span id="cb63-17"><a aria-label="17"></a><span class="co">#' @importFrom flowWorkspace gh_get_transformations transformList transform</span></span>
-<span id="cb63-18"><a aria-label="18"></a><span class="co">#'  GatingSet</span></span>
-<span id="cb63-19"><a aria-label="19"></a><span class="co">#' </span></span>
-<span id="cb63-20"><a aria-label="20"></a><span class="co">#' </span></span>
-<span id="cb63-21"><a aria-label="21"></a>PeacoQC_Wrapped <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, outpath, channels,</span>
-<span id="cb63-22"><a aria-label="22"></a> <span class="at">method=</span><span class="st">"all"</span>, previousGS, <span class="at">step=</span><span class="dv">500</span>, <span class="at">MAD=</span><span class="dv">6</span>, <span class="at">IT_limit=</span><span class="fl">0.55</span>,</span>
-<span id="cb63-23"><a aria-label="23"></a> <span class="at">consecutive_bins=</span><span class="dv">5</span>, <span class="at">min_cells =</span> <span class="dv">150</span>, <span class="at">max_bins=</span><span class="dv">500</span>, <span class="at">force_IT=</span><span class="dv">150</span>, <span class="at">plot=</span><span class="cn">FALSE</span>){</span>
-<span id="cb63-24"><a aria-label="24"></a></span>
-<span id="cb63-25"><a aria-label="25"></a>    <span class="co"># Runs PeacoQC, returns the list</span></span>
-<span id="cb63-26"><a aria-label="26"></a>    Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>fs, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
-<span id="cb63-27"><a aria-label="27"></a>        <span class="at">name_directory=</span>outpath, <span class="at">channels=</span>channels,</span>
-<span id="cb63-28"><a aria-label="28"></a>        <span class="at">determine_good_cells =</span> method,  <span class="at">plot=</span>plot, <span class="at">step=</span>step, </span>
-<span id="cb63-29"><a aria-label="29"></a>        <span class="at">MAD =</span> MAD, <span class="at">IT_limit=</span>IT_limit,</span>
-<span id="cb63-30"><a aria-label="30"></a>        <span class="at">consecutive_bins=</span>consecutive_bins, <span class="at">min_cells=</span>min_cells,</span>
-<span id="cb63-31"><a aria-label="31"></a>        <span class="at">max_bins=</span>max_bins, <span class="at">force_IT=</span>force_IT)</span>
-<span id="cb63-32"><a aria-label="32"></a></span>
-<span id="cb63-33"><a aria-label="33"></a>    <span class="co"># Reverses the Transformation, assembles into a new GatingSet</span></span>
-<span id="cb63-34"><a aria-label="34"></a>    TheInverseTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb63-35"><a aria-label="35"></a>    InverseTransformList <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(TheInverseTransform), TheInverseTransform)</span>
-<span id="cb63-36"><a aria-label="36"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">transform</span>(fs, InverseTransformList)</span>
-<span id="cb63-37"><a aria-label="37"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>Raw_FS)</span>
-<span id="cb63-38"><a aria-label="38"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">GatingSet</span>(Raw_FS)</span>
-<span id="cb63-39"><a aria-label="39"></a></span>
-<span id="cb63-40"><a aria-label="40"></a>    <span class="co"># Retrieves transformations from previousGS, applies to our new GatingSet</span></span>
-<span id="cb63-41"><a aria-label="41"></a></span>
-<span id="cb63-42"><a aria-label="42"></a>    TheTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">only.function =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb63-43"><a aria-label="43"></a>    TheTransformList <span class="ot">&lt;-</span> flowWorkspace<span class="sc">::</span><span class="fu">transformerList</span>(<span class="fu">names</span>(TheTransform), TheTransform)</span>
-<span id="cb63-44"><a aria-label="44"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">transform</span>(NewGatingSet, TheTransformList)</span>
-<span id="cb63-45"><a aria-label="45"></a></span>
-<span id="cb63-46"><a aria-label="46"></a>    <span class="co"># Creates "Good" and "Bad" gates on our GatingSet object for future visualization</span></span>
-<span id="cb63-47"><a aria-label="47"></a>    purrr<span class="sc">::</span><span class="fu">walk2</span>(<span class="at">.x =</span> NewGatingSet, <span class="at">.y =</span> Checks, <span class="at">.f =</span> WrappedInternal)</span>
-<span id="cb63-48"><a aria-label="48"></a></span>
-<span id="cb63-49"><a aria-label="49"></a>    <span class="fu">return</span>(NewGatingSet)</span>
-<span id="cb63-50"><a aria-label="50"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a aria-label="1"></a><span class="co">#' Wrapper function for PeacoQC</span></span>
+<span id="cb70-2"><a aria-label="2"></a><span class="co">#' </span></span>
+<span id="cb70-3"><a aria-label="3"></a><span class="co">#' @param fs Our flowSet object</span></span>
+<span id="cb70-4"><a aria-label="4"></a><span class="co">#' @param outpath Our desired storage location</span></span>
+<span id="cb70-5"><a aria-label="5"></a><span class="co">#' @param channels The parameters we want to check</span></span>
+<span id="cb70-6"><a aria-label="6"></a><span class="co">#' @param method The PeacoQC method we want to run, options are "all", "MAD", "IT"</span></span>
+<span id="cb70-7"><a aria-label="7"></a><span class="co">#' @param previousGS Our previous GS object</span></span>
+<span id="cb70-8"><a aria-label="8"></a><span class="co">#' @param step PeacoQC default is 500</span></span>
+<span id="cb70-9"><a aria-label="9"></a><span class="co">#' @param MAD PeacoQC default is 6</span></span>
+<span id="cb70-10"><a aria-label="10"></a><span class="co">#' @param IT_limit PeacoQC default is 0.55</span></span>
+<span id="cb70-11"><a aria-label="11"></a><span class="co">#' @param consecutive_bins PeacoQC default is 5</span></span>
+<span id="cb70-12"><a aria-label="12"></a><span class="co">#' @param min_cells Default 150</span></span>
+<span id="cb70-13"><a aria-label="13"></a><span class="co">#' @param max_bins Default 500</span></span>
+<span id="cb70-14"><a aria-label="14"></a><span class="co">#' @param force_IT Default 150</span></span>
+<span id="cb70-15"><a aria-label="15"></a><span class="co">#' </span></span>
+<span id="cb70-16"><a aria-label="16"></a><span class="co">#' @importFrom purrr map walk2</span></span>
+<span id="cb70-17"><a aria-label="17"></a><span class="co">#' @importFrom flowWorkspace gh_get_transformations transformList transform</span></span>
+<span id="cb70-18"><a aria-label="18"></a><span class="co">#'  GatingSet</span></span>
+<span id="cb70-19"><a aria-label="19"></a><span class="co">#' </span></span>
+<span id="cb70-20"><a aria-label="20"></a><span class="co">#' </span></span>
+<span id="cb70-21"><a aria-label="21"></a>PeacoQC_Wrapped <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, outpath, channels,</span>
+<span id="cb70-22"><a aria-label="22"></a> <span class="at">method=</span><span class="st">"all"</span>, previousGS, <span class="at">step=</span><span class="dv">500</span>, <span class="at">MAD=</span><span class="dv">6</span>, <span class="at">IT_limit=</span><span class="fl">0.55</span>,</span>
+<span id="cb70-23"><a aria-label="23"></a> <span class="at">consecutive_bins=</span><span class="dv">5</span>, <span class="at">min_cells =</span> <span class="dv">150</span>, <span class="at">max_bins=</span><span class="dv">500</span>, <span class="at">force_IT=</span><span class="dv">150</span>, <span class="at">plot=</span><span class="cn">FALSE</span>){</span>
+<span id="cb70-24"><a aria-label="24"></a></span>
+<span id="cb70-25"><a aria-label="25"></a>    <span class="co"># Runs PeacoQC, returns the list</span></span>
+<span id="cb70-26"><a aria-label="26"></a>    Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>fs, <span class="at">.f=</span>PeacoQC, <span class="at">save_fcs=</span><span class="cn">FALSE</span>,</span>
+<span id="cb70-27"><a aria-label="27"></a>        <span class="at">name_directory=</span>outpath, <span class="at">channels=</span>channels,</span>
+<span id="cb70-28"><a aria-label="28"></a>        <span class="at">determine_good_cells =</span> method,  <span class="at">plot=</span>plot, <span class="at">step=</span>step, </span>
+<span id="cb70-29"><a aria-label="29"></a>        <span class="at">MAD =</span> MAD, <span class="at">IT_limit=</span>IT_limit,</span>
+<span id="cb70-30"><a aria-label="30"></a>        <span class="at">consecutive_bins=</span>consecutive_bins, <span class="at">min_cells=</span>min_cells,</span>
+<span id="cb70-31"><a aria-label="31"></a>        <span class="at">max_bins=</span>max_bins, <span class="at">force_IT=</span>force_IT)</span>
+<span id="cb70-32"><a aria-label="32"></a></span>
+<span id="cb70-33"><a aria-label="33"></a>    <span class="co"># Reverses the Transformation, assembles into a new GatingSet</span></span>
+<span id="cb70-34"><a aria-label="34"></a>    TheInverseTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb70-35"><a aria-label="35"></a>    InverseTransformList <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(TheInverseTransform), TheInverseTransform)</span>
+<span id="cb70-36"><a aria-label="36"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">transform</span>(fs, InverseTransformList)</span>
+<span id="cb70-37"><a aria-label="37"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>Raw_FS)</span>
+<span id="cb70-38"><a aria-label="38"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">GatingSet</span>(Raw_FS)</span>
+<span id="cb70-39"><a aria-label="39"></a></span>
+<span id="cb70-40"><a aria-label="40"></a>    <span class="co"># Retrieves transformations from previousGS, applies to our new GatingSet</span></span>
+<span id="cb70-41"><a aria-label="41"></a></span>
+<span id="cb70-42"><a aria-label="42"></a>    TheTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">only.function =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb70-43"><a aria-label="43"></a>    TheTransformList <span class="ot">&lt;-</span> flowWorkspace<span class="sc">::</span><span class="fu">transformerList</span>(<span class="fu">names</span>(TheTransform), TheTransform)</span>
+<span id="cb70-44"><a aria-label="44"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">transform</span>(NewGatingSet, TheTransformList)</span>
+<span id="cb70-45"><a aria-label="45"></a></span>
+<span id="cb70-46"><a aria-label="46"></a>    <span class="co"># Creates "Good" and "Bad" gates on our GatingSet object for future visualization</span></span>
+<span id="cb70-47"><a aria-label="47"></a>    purrr<span class="sc">::</span><span class="fu">walk2</span>(<span class="at">.x =</span> NewGatingSet, <span class="at">.y =</span> Checks, <span class="at">.f =</span> WrappedInternal)</span>
+<span id="cb70-48"><a aria-label="48"></a></span>
+<span id="cb70-49"><a aria-label="49"></a>    <span class="fu">return</span>(NewGatingSet)</span>
+<span id="cb70-50"><a aria-label="50"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -2741,9 +2765,9 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb64-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb64-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb71-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb71-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2751,7 +2775,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a aria-label="1"></a><span class="fu">plot</span>(NewGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a aria-label="1"></a><span class="fu">plot</span>(NewGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -2783,9 +2807,9 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet,</span>
-<span id="cb66-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb66-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet,</span>
+<span id="cb73-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb73-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2793,7 +2817,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a aria-label="1"></a><span class="fu">gs_pop_get_count_fast</span>(NewGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a aria-label="1"></a><span class="fu">gs_pop_get_count_fast</span>(NewGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2828,35 +2852,35 @@ $P43    Original_ID        NA   9750.00         1      9750
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a aria-label="1"></a><span class="co">#' Visualizes the Bad vs. Good Events</span></span>
-<span id="cb68-2"><a aria-label="2"></a><span class="co">#' </span></span>
-<span id="cb68-3"><a aria-label="3"></a><span class="co">#' @param gh The respective Gating Hierarchy object.</span></span>
-<span id="cb68-4"><a aria-label="4"></a><span class="co">#' @param x Default is "Time"'</span></span>
-<span id="cb68-5"><a aria-label="5"></a><span class="co">#' @param y Default is "BUV496-A'</span></span>
-<span id="cb68-6"><a aria-label="6"></a><span class="co">#' </span></span>
-<span id="cb68-7"><a aria-label="7"></a><span class="co">#' @importFrom flowCore exprs</span></span>
-<span id="cb68-8"><a aria-label="8"></a><span class="co">#' @importFrom flowWorkspace gh_pop_get_data gh_pop_get_indices</span></span>
-<span id="cb68-9"><a aria-label="9"></a><span class="co">#' @importFrom ggplot2 ggplot aes geom_point subset labs theme_bw theme</span></span>
-<span id="cb68-10"><a aria-label="10"></a><span class="co">#' @importFrom stats sampleNames</span></span>
-<span id="cb68-11"><a aria-label="11"></a><span class="co">#' </span></span>
-<span id="cb68-12"><a aria-label="12"></a><span class="co">#' @return A ggplot2 object</span></span>
-<span id="cb68-13"><a aria-label="13"></a><span class="co">#' </span></span>
-<span id="cb68-14"><a aria-label="14"></a>GoodBadPlots <span class="ot">&lt;-</span> <span class="cf">function</span>(gh, <span class="at">x =</span> <span class="st">"Time"</span>, <span class="at">y =</span> <span class="st">"BUV496-A"</span>) {</span>
-<span id="cb68-15"><a aria-label="15"></a>    ex <span class="ot">&lt;-</span> flowCore<span class="sc">::</span><span class="fu">exprs</span>(<span class="fu">gh_pop_get_data</span>(gh, <span class="st">"root"</span>))</span>
-<span id="cb68-16"><a aria-label="16"></a>    good <span class="ot">&lt;-</span> <span class="fu">gh_pop_get_indices</span>(gh, <span class="st">"Good"</span>)</span>
-<span id="cb68-17"><a aria-label="17"></a></span>
-<span id="cb68-18"><a aria-label="18"></a>    df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> ex[, x], <span class="at">y =</span> ex[, y], <span class="at">status =</span> <span class="fu">ifelse</span>(good, <span class="st">"Good"</span>, <span class="st">"Bad"</span>))</span>
-<span id="cb68-19"><a aria-label="19"></a>    df<span class="sc">$</span>status <span class="ot">&lt;-</span> <span class="fu">factor</span>(df<span class="sc">$</span>status, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Good"</span>, <span class="st">"Bad"</span>))</span>
-<span id="cb68-20"><a aria-label="20"></a>    df <span class="ot">&lt;-</span> df[<span class="fu">order</span>(df<span class="sc">$</span>status), ]   <span class="co"># Bad rows last, so they draw on top</span></span>
-<span id="cb68-21"><a aria-label="21"></a></span>
-<span id="cb68-22"><a aria-label="22"></a>    <span class="fu">ggplot</span>(df, <span class="fu">aes</span>(x, y)) <span class="sc">+</span></span>
-<span id="cb68-23"><a aria-label="23"></a>        <span class="fu">geom_point</span>(<span class="at">data =</span> <span class="fu">subset</span>(df, status <span class="sc">==</span> <span class="st">"Good"</span>),</span>
-<span id="cb68-24"><a aria-label="24"></a>                   <span class="at">color =</span> <span class="st">"grey60"</span>, <span class="at">size =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb68-25"><a aria-label="25"></a>        <span class="fu">geom_point</span>(<span class="at">data =</span> <span class="fu">subset</span>(df, status <span class="sc">==</span> <span class="st">"Bad"</span>),</span>
-<span id="cb68-26"><a aria-label="26"></a>                   <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="fl">0.3</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb68-27"><a aria-label="27"></a>        <span class="fu">labs</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">title =</span> <span class="fu">sampleNames</span>(gh)) <span class="sc">+</span></span>
-<span id="cb68-28"><a aria-label="28"></a>        <span class="fu">theme_bw</span>()</span>
-<span id="cb68-29"><a aria-label="29"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a aria-label="1"></a><span class="co">#' Visualizes the Bad vs. Good Events</span></span>
+<span id="cb75-2"><a aria-label="2"></a><span class="co">#' </span></span>
+<span id="cb75-3"><a aria-label="3"></a><span class="co">#' @param gh The respective Gating Hierarchy object.</span></span>
+<span id="cb75-4"><a aria-label="4"></a><span class="co">#' @param x Default is "Time"'</span></span>
+<span id="cb75-5"><a aria-label="5"></a><span class="co">#' @param y Default is "BUV496-A'</span></span>
+<span id="cb75-6"><a aria-label="6"></a><span class="co">#' </span></span>
+<span id="cb75-7"><a aria-label="7"></a><span class="co">#' @importFrom flowCore exprs</span></span>
+<span id="cb75-8"><a aria-label="8"></a><span class="co">#' @importFrom flowWorkspace gh_pop_get_data gh_pop_get_indices</span></span>
+<span id="cb75-9"><a aria-label="9"></a><span class="co">#' @importFrom ggplot2 ggplot aes geom_point subset labs theme_bw theme</span></span>
+<span id="cb75-10"><a aria-label="10"></a><span class="co">#' @importFrom stats sampleNames</span></span>
+<span id="cb75-11"><a aria-label="11"></a><span class="co">#' </span></span>
+<span id="cb75-12"><a aria-label="12"></a><span class="co">#' @return A ggplot2 object</span></span>
+<span id="cb75-13"><a aria-label="13"></a><span class="co">#' </span></span>
+<span id="cb75-14"><a aria-label="14"></a>GoodBadPlots <span class="ot">&lt;-</span> <span class="cf">function</span>(gh, <span class="at">x =</span> <span class="st">"Time"</span>, <span class="at">y =</span> <span class="st">"BUV496-A"</span>) {</span>
+<span id="cb75-15"><a aria-label="15"></a>    ex <span class="ot">&lt;-</span> flowCore<span class="sc">::</span><span class="fu">exprs</span>(<span class="fu">gh_pop_get_data</span>(gh, <span class="st">"root"</span>))</span>
+<span id="cb75-16"><a aria-label="16"></a>    good <span class="ot">&lt;-</span> <span class="fu">gh_pop_get_indices</span>(gh, <span class="st">"Good"</span>)</span>
+<span id="cb75-17"><a aria-label="17"></a></span>
+<span id="cb75-18"><a aria-label="18"></a>    df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> ex[, x], <span class="at">y =</span> ex[, y], <span class="at">status =</span> <span class="fu">ifelse</span>(good, <span class="st">"Good"</span>, <span class="st">"Bad"</span>))</span>
+<span id="cb75-19"><a aria-label="19"></a>    df<span class="sc">$</span>status <span class="ot">&lt;-</span> <span class="fu">factor</span>(df<span class="sc">$</span>status, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Good"</span>, <span class="st">"Bad"</span>))</span>
+<span id="cb75-20"><a aria-label="20"></a>    df <span class="ot">&lt;-</span> df[<span class="fu">order</span>(df<span class="sc">$</span>status), ]   <span class="co"># Bad rows last, so they draw on top</span></span>
+<span id="cb75-21"><a aria-label="21"></a></span>
+<span id="cb75-22"><a aria-label="22"></a>    <span class="fu">ggplot</span>(df, <span class="fu">aes</span>(x, y)) <span class="sc">+</span></span>
+<span id="cb75-23"><a aria-label="23"></a>        <span class="fu">geom_point</span>(<span class="at">data =</span> <span class="fu">subset</span>(df, status <span class="sc">==</span> <span class="st">"Good"</span>),</span>
+<span id="cb75-24"><a aria-label="24"></a>                   <span class="at">color =</span> <span class="st">"grey60"</span>, <span class="at">size =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb75-25"><a aria-label="25"></a>        <span class="fu">geom_point</span>(<span class="at">data =</span> <span class="fu">subset</span>(df, status <span class="sc">==</span> <span class="st">"Bad"</span>),</span>
+<span id="cb75-26"><a aria-label="26"></a>                   <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="fl">0.3</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb75-27"><a aria-label="27"></a>        <span class="fu">labs</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">title =</span> <span class="fu">sampleNames</span>(gh)) <span class="sc">+</span></span>
+<span id="cb75-28"><a aria-label="28"></a>        <span class="fu">theme_bw</span>()</span>
+<span id="cb75-29"><a aria-label="29"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -2882,7 +2906,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a aria-label="1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]], <span class="at">y=</span><span class="st">"BUV805-A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a aria-label="1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]], <span class="at">y=</span><span class="st">"BUV805-A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -2914,7 +2938,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a aria-label="1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]], <span class="at">x=</span><span class="st">"BUV496-A"</span>, <span class="at">y=</span><span class="st">"BUV805-A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a aria-label="1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]], <span class="at">x=</span><span class="st">"BUV496-A"</span>, <span class="at">y=</span><span class="st">"BUV805-A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3028,11 +3052,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb71-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb71-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">min_cells =</span> <span class="dv">150</span>) </span>
-<span id="cb71-4"><a aria-label="4"></a></span>
-<span id="cb71-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb78-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb78-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">min_cells =</span> <span class="dv">150</span>) </span>
+<span id="cb78-4"><a aria-label="4"></a></span>
+<span id="cb78-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3067,11 +3091,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb72-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb72-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">min_cells =</span> <span class="dv">300</span>)</span>
-<span id="cb72-4"><a aria-label="4"></a></span>
-<span id="cb72-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb79-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb79-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">min_cells =</span> <span class="dv">300</span>)</span>
+<span id="cb79-4"><a aria-label="4"></a></span>
+<span id="cb79-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3106,11 +3130,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb73-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb73-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">min_cells =</span> <span class="dv">600</span>)</span>
-<span id="cb73-4"><a aria-label="4"></a></span>
-<span id="cb73-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb80-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb80-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">min_cells =</span> <span class="dv">600</span>)</span>
+<span id="cb80-4"><a aria-label="4"></a></span>
+<span id="cb80-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3166,11 +3190,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb74-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb74-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">max_bins =</span> <span class="dv">15</span>)</span>
-<span id="cb74-4"><a aria-label="4"></a></span>
-<span id="cb74-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb81-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb81-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">max_bins =</span> <span class="dv">15</span>)</span>
+<span id="cb81-4"><a aria-label="4"></a></span>
+<span id="cb81-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3205,11 +3229,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb75-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb75-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">max_bins =</span> <span class="dv">50</span>) </span>
-<span id="cb75-4"><a aria-label="4"></a></span>
-<span id="cb75-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb82-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb82-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">max_bins =</span> <span class="dv">50</span>) </span>
+<span id="cb82-4"><a aria-label="4"></a></span>
+<span id="cb82-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3244,11 +3268,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb76-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb76-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">max_bins =</span> <span class="dv">500</span>) </span>
-<span id="cb76-4"><a aria-label="4"></a></span>
-<span id="cb76-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb83-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb83-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">max_bins =</span> <span class="dv">500</span>) </span>
+<span id="cb83-4"><a aria-label="4"></a></span>
+<span id="cb83-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3304,11 +3328,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb77-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb77-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">35</span>)</span>
-<span id="cb77-4"><a aria-label="4"></a></span>
-<span id="cb77-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb84-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb84-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">35</span>)</span>
+<span id="cb84-4"><a aria-label="4"></a></span>
+<span id="cb84-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3347,11 +3371,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb78-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb78-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">75</span>, <span class="at">plot=</span><span class="cn">TRUE</span>)</span>
-<span id="cb78-4"><a aria-label="4"></a></span>
-<span id="cb78-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb85-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb85-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">75</span>, <span class="at">plot=</span><span class="cn">TRUE</span>)</span>
+<span id="cb85-4"><a aria-label="4"></a></span>
+<span id="cb85-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3407,11 +3431,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb79-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb79-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">35</span>, <span class="at">IT_limit =</span> <span class="fl">0.15</span>)</span>
-<span id="cb79-4"><a aria-label="4"></a></span>
-<span id="cb79-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb86-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb86-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">35</span>, <span class="at">IT_limit =</span> <span class="fl">0.15</span>)</span>
+<span id="cb86-4"><a aria-label="4"></a></span>
+<span id="cb86-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3426,11 +3450,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb80-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb80-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">35</span>, <span class="at">IT_limit =</span> <span class="fl">0.55</span>)</span>
-<span id="cb80-4"><a aria-label="4"></a></span>
-<span id="cb80-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb87-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb87-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">35</span>, <span class="at">IT_limit =</span> <span class="fl">0.55</span>)</span>
+<span id="cb87-4"><a aria-label="4"></a></span>
+<span id="cb87-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3465,11 +3489,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb81-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb81-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">35</span>, <span class="at">IT_limit =</span> <span class="fl">0.85</span>)</span>
-<span id="cb81-4"><a aria-label="4"></a></span>
-<span id="cb81-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb88-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb88-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">force_IT =</span> <span class="dv">35</span>, <span class="at">IT_limit =</span> <span class="fl">0.85</span>)</span>
+<span id="cb88-4"><a aria-label="4"></a></span>
+<span id="cb88-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3525,11 +3549,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb82-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb82-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">MAD =</span> <span class="dv">4</span>)</span>
-<span id="cb82-4"><a aria-label="4"></a></span>
-<span id="cb82-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb89-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb89-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">MAD =</span> <span class="dv">4</span>)</span>
+<span id="cb89-4"><a aria-label="4"></a></span>
+<span id="cb89-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3564,11 +3588,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb83-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb83-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">MAD =</span> <span class="dv">6</span>)</span>
-<span id="cb83-4"><a aria-label="4"></a></span>
-<span id="cb83-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb90-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb90-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">MAD =</span> <span class="dv">6</span>)</span>
+<span id="cb90-4"><a aria-label="4"></a></span>
+<span id="cb90-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3603,11 +3627,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb84-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb84-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">MAD =</span> <span class="dv">8</span>)</span>
-<span id="cb84-4"><a aria-label="4"></a></span>
-<span id="cb84-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb91-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb91-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">MAD =</span> <span class="dv">8</span>)</span>
+<span id="cb91-4"><a aria-label="4"></a></span>
+<span id="cb91-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3663,11 +3687,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb85-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb85-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">consecutive_bins =</span> <span class="dv">1</span>, <span class="at">force_IT=</span><span class="dv">35</span>)</span>
-<span id="cb85-4"><a aria-label="4"></a></span>
-<span id="cb85-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb92-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb92-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">consecutive_bins =</span> <span class="dv">1</span>, <span class="at">force_IT=</span><span class="dv">35</span>)</span>
+<span id="cb92-4"><a aria-label="4"></a></span>
+<span id="cb92-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3702,11 +3726,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb86-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb86-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">consecutive_bins =</span> <span class="dv">5</span>, <span class="at">force_IT=</span><span class="dv">35</span>)</span>
-<span id="cb86-4"><a aria-label="4"></a></span>
-<span id="cb86-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb93-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb93-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">consecutive_bins =</span> <span class="dv">5</span>, <span class="at">force_IT=</span><span class="dv">35</span>)</span>
+<span id="cb93-4"><a aria-label="4"></a></span>
+<span id="cb93-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3741,11 +3765,11 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb87-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
-<span id="cb87-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">consecutive_bins =</span> <span class="dv">10</span>, <span class="at">force_IT=</span><span class="dv">35</span>)</span>
-<span id="cb87-4"><a aria-label="4"></a></span>
-<span id="cb87-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">PeacoQC_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb94-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere, <span class="at">channels=</span>TheseMarkers,</span>
+<span id="cb94-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">consecutive_bins =</span> <span class="dv">10</span>, <span class="at">force_IT=</span><span class="dv">35</span>)</span>
+<span id="cb94-4"><a aria-label="4"></a></span>
+<span id="cb94-5"><a aria-label="5"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -3790,7 +3814,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 <p><strong>.</strong></p>
 </div>
 <div class="callout-content">
-<p>Another frequently used data cleaning algorithm is <a href="https://bioconductor.org/packages/3.24/bioc/html/flowAI.html">flowAI</a>. The methodology behind is detailed in this 2016 <a href="https://academic.oup.com/bioinformatics/article/32/16/2473/2240408?login=true">paper</a> published in <em>Bioinformatics</em>. It was also accepted as a Bioconductor package in 2026.</p>
+<p>Another frequently used data cleaning algorithm is <a href="https://bioconductor.org/packages/3.24/bioc/html/flowAI.html">flowAI</a>. The methodology behind is detailed in this 2016 <a href="https://academic.oup.com/bioinformatics/article/32/16/2473/2240408?login=true">paper</a> published in <em>Bioinformatics</em>. It was also accepted as a Bioconductor package in 2016.</p>
 </div>
 </div>
 </div>
@@ -3871,7 +3895,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 <p><strong>.</strong></p>
 </div>
 <div class="callout-content">
-<p>Beyond checking Flow Rate, <code>flowAI</code> also checks for signal stability over time. This is intended mainly to spot defective lasers, voltage instability, insufficient vortexing issues. Generating Levey-Jennings Teacking plots for each marker, it focuses on median and the variance. Binary segmentation (implemented via <code>changepoint</code>) is carried out, essentially clustering on basis of variance, before handing off to a least squares approach to return a dispersion metric. Changepoints are defined as location where these resulting values are minimized. The longest continous stretch of signal not containing changepoints is then retained as “good” data.</p>
+<p>Beyond checking Flow Rate, <code>flowAI</code> also checks for signal stability over time. This is intended mainly to spot defective lasers, voltage instability, insufficient vortexing issues. Generating Levey-Jennings Tracking plots for each marker, it focuses on median and the variance. Binary segmentation (implemented via <code>changepoint</code>) is carried out, essentially clustering on basis of variance, before handing off to a least squares approach to return a dispersion metric. Changepoints are defined as location where these resulting values are minimized. The longest continous stretch of signal not containing changepoints is then retained as “good” data.</p>
 </div>
 </div>
 </div>
@@ -3917,9 +3941,9 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a aria-label="1"></a>StashHere <span class="ot">&lt;-</span> <span class="fu">file.path</span>(OutputLocation, <span class="st">"flowAI"</span>)</span>
-<span id="cb88-2"><a aria-label="2"></a></span>
-<span id="cb88-3"><a aria-label="3"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(StashHere)){<span class="fu">dir.create</span>(StashHere)}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a aria-label="1"></a>StashHere <span class="ot">&lt;-</span> <span class="fu">file.path</span>(OutputLocation, <span class="st">"flowAI"</span>)</span>
+<span id="cb95-2"><a aria-label="2"></a></span>
+<span id="cb95-3"><a aria-label="3"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(StashHere)){<span class="fu">dir.create</span>(StashHere)}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -3944,7 +3968,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a aria-label="1"></a>?flowAI<span class="sc">::</span>flow_auto_qc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a aria-label="1"></a>?flowAI<span class="sc">::</span>flow_auto_qc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -4104,8 +4128,8 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a aria-label="1"></a>Checks <span class="ot">&lt;-</span> <span class="fu">flow_auto_qc</span>(<span class="at">fcsfiles=</span>FlowSet[<span class="dv">1</span>], <span class="at">output =</span> <span class="dv">3</span>,</span>
-<span id="cb90-2"><a aria-label="2"></a> <span class="at">fcs_QC =</span> <span class="st">"_flowAI"</span>, <span class="at">folder_results=</span>StashHere)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a aria-label="1"></a>Checks <span class="ot">&lt;-</span> <span class="fu">flow_auto_qc</span>(<span class="at">fcsfiles=</span>FlowSet[<span class="dv">1</span>], <span class="at">output =</span> <span class="dv">3</span>,</span>
+<span id="cb97-2"><a aria-label="2"></a> <span class="at">fcs_QC =</span> <span class="st">"_flowAI"</span>, <span class="at">folder_results=</span>StashHere)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Quality control for the file: INF052_Ctrl_Antibody_Unmixed
 4.95% of anomalous cells detected in the flow rate check. 
@@ -4226,8 +4250,8 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a aria-label="1"></a>Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>FlowSet, <span class="at">.f=</span>flow_auto_qc, <span class="at">output =</span> <span class="dv">3</span>,</span>
-<span id="cb92-2"><a aria-label="2"></a> <span class="at">fcs_QC =</span> <span class="st">"_flowAI"</span>, <span class="at">folder_results=</span>StashHere)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a aria-label="1"></a>Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>FlowSet, <span class="at">.f=</span>flow_auto_qc, <span class="at">output =</span> <span class="dv">3</span>,</span>
+<span id="cb99-2"><a aria-label="2"></a> <span class="at">fcs_QC =</span> <span class="st">"_flowAI"</span>, <span class="at">folder_results=</span>StashHere)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -4314,7 +4338,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 <p><strong>.</strong></p>
 </div>
 <div class="callout-content">
-<p>To get started, lets duplicate and start modifying <code>PeacoQC_Wrapped()</code>. Main edit will be passing in arguments to <code>flow_auto_wc</code>, and handing off the generated outputs to our “Checks” variable.</p>
+<p>To get started, lets duplicate and start modifying <code>PeacoQC_Wrapped()</code>. Main edit will be passing in arguments to <code>flow_auto_qc</code>, and handing off the generated outputs to our “Checks” variable.</p>
 </div>
 </div>
 </div>
@@ -4347,40 +4371,40 @@ $P43    Original_ID        NA   9750.00         1      9750
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a aria-label="1"></a><span class="co">#' Wrapper function for flowAI</span></span>
-<span id="cb93-2"><a aria-label="2"></a><span class="co">#' </span></span>
-<span id="cb93-3"><a aria-label="3"></a><span class="co">#' @param fs Our flowSet object</span></span>
-<span id="cb93-4"><a aria-label="4"></a><span class="co">#' @param previousGS Our previous GS object</span></span>
-<span id="cb93-5"><a aria-label="5"></a><span class="co">#' @param outpath Where to store our objects</span></span>
-<span id="cb93-6"><a aria-label="6"></a><span class="co">#' @param html_report Default TRUE</span></span>
-<span id="cb93-7"><a aria-label="7"></a><span class="co">#' </span></span>
-<span id="cb93-8"><a aria-label="8"></a><span class="co">#' @importFrom purrr map walk2</span></span>
-<span id="cb93-9"><a aria-label="9"></a><span class="co">#' @importFrom flowWorkspace gh_get_transformations transformList transform</span></span>
-<span id="cb93-10"><a aria-label="10"></a><span class="co">#'  GatingSet</span></span>
-<span id="cb93-11"><a aria-label="11"></a><span class="co">#' </span></span>
-<span id="cb93-12"><a aria-label="12"></a><span class="co">#' </span></span>
-<span id="cb93-13"><a aria-label="13"></a>flowAI_Wrapped <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, previousGS, outpath, <span class="at">html_report =</span> <span class="cn">TRUE</span>){</span>
-<span id="cb93-14"><a aria-label="14"></a></span>
-<span id="cb93-15"><a aria-label="15"></a>    Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>fs, <span class="at">.f=</span>flowAI<span class="sc">::</span>flow_auto_qc,</span>
-<span id="cb93-16"><a aria-label="16"></a>    <span class="at">output =</span> <span class="dv">3</span>, <span class="at">fcs_QC =</span> <span class="st">"_flowAI"</span>, <span class="at">folder_results=</span>outpath, <span class="at">html_report=</span>html_report)</span>
-<span id="cb93-17"><a aria-label="17"></a></span>
-<span id="cb93-18"><a aria-label="18"></a>    TheInverseTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb93-19"><a aria-label="19"></a>    InverseTransformList <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(TheInverseTransform), TheInverseTransform)</span>
-<span id="cb93-20"><a aria-label="20"></a></span>
-<span id="cb93-21"><a aria-label="21"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">transform</span>(fs, InverseTransformList)</span>
-<span id="cb93-22"><a aria-label="22"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>Raw_FS)</span>
-<span id="cb93-23"><a aria-label="23"></a>    </span>
-<span id="cb93-24"><a aria-label="24"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">GatingSet</span>(Raw_FS)</span>
-<span id="cb93-25"><a aria-label="25"></a></span>
-<span id="cb93-26"><a aria-label="26"></a>    TheTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">only.function =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb93-27"><a aria-label="27"></a>    TheTransformList <span class="ot">&lt;-</span> flowWorkspace<span class="sc">::</span><span class="fu">transformerList</span>(<span class="fu">names</span>(TheTransform), TheTransform)</span>
-<span id="cb93-28"><a aria-label="28"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">transform</span>(NewGatingSet, TheTransformList)</span>
-<span id="cb93-29"><a aria-label="29"></a></span>
-<span id="cb93-30"><a aria-label="30"></a>    purrr<span class="sc">::</span><span class="fu">walk2</span>(<span class="at">.x =</span> NewGatingSet, <span class="at">.y =</span> Checks, <span class="at">.f =</span> WrappedInternal,</span>
-<span id="cb93-31"><a aria-label="31"></a>    <span class="at">theMethod=</span><span class="st">"flowAI"</span>)</span>
-<span id="cb93-32"><a aria-label="32"></a></span>
-<span id="cb93-33"><a aria-label="33"></a>    <span class="fu">return</span>(NewGatingSet)</span>
-<span id="cb93-34"><a aria-label="34"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a aria-label="1"></a><span class="co">#' Wrapper function for flowAI</span></span>
+<span id="cb100-2"><a aria-label="2"></a><span class="co">#' </span></span>
+<span id="cb100-3"><a aria-label="3"></a><span class="co">#' @param fs Our flowSet object</span></span>
+<span id="cb100-4"><a aria-label="4"></a><span class="co">#' @param previousGS Our previous GS object</span></span>
+<span id="cb100-5"><a aria-label="5"></a><span class="co">#' @param outpath Where to store our objects</span></span>
+<span id="cb100-6"><a aria-label="6"></a><span class="co">#' @param html_report Default TRUE</span></span>
+<span id="cb100-7"><a aria-label="7"></a><span class="co">#' </span></span>
+<span id="cb100-8"><a aria-label="8"></a><span class="co">#' @importFrom purrr map walk2</span></span>
+<span id="cb100-9"><a aria-label="9"></a><span class="co">#' @importFrom flowWorkspace gh_get_transformations transformList transform</span></span>
+<span id="cb100-10"><a aria-label="10"></a><span class="co">#'  GatingSet</span></span>
+<span id="cb100-11"><a aria-label="11"></a><span class="co">#' </span></span>
+<span id="cb100-12"><a aria-label="12"></a><span class="co">#' </span></span>
+<span id="cb100-13"><a aria-label="13"></a>flowAI_Wrapped <span class="ot">&lt;-</span> <span class="cf">function</span>(fs, previousGS, outpath, <span class="at">html_report =</span> <span class="cn">TRUE</span>){</span>
+<span id="cb100-14"><a aria-label="14"></a></span>
+<span id="cb100-15"><a aria-label="15"></a>    Checks <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="at">.x=</span>fs, <span class="at">.f=</span>flowAI<span class="sc">::</span>flow_auto_qc,</span>
+<span id="cb100-16"><a aria-label="16"></a>    <span class="at">output =</span> <span class="dv">3</span>, <span class="at">fcs_QC =</span> <span class="st">"_flowAI"</span>, <span class="at">folder_results=</span>outpath, <span class="at">html_report=</span>html_report)</span>
+<span id="cb100-17"><a aria-label="17"></a></span>
+<span id="cb100-18"><a aria-label="18"></a>    TheInverseTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">inverse =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb100-19"><a aria-label="19"></a>    InverseTransformList <span class="ot">&lt;-</span> <span class="fu">transformList</span>(<span class="fu">names</span>(TheInverseTransform), TheInverseTransform)</span>
+<span id="cb100-20"><a aria-label="20"></a></span>
+<span id="cb100-21"><a aria-label="21"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">transform</span>(fs, InverseTransformList)</span>
+<span id="cb100-22"><a aria-label="22"></a>    Raw_FS <span class="ot">&lt;-</span> <span class="fu">GUID_Update</span>(<span class="at">fs=</span>Raw_FS)</span>
+<span id="cb100-23"><a aria-label="23"></a>    </span>
+<span id="cb100-24"><a aria-label="24"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">GatingSet</span>(Raw_FS)</span>
+<span id="cb100-25"><a aria-label="25"></a></span>
+<span id="cb100-26"><a aria-label="26"></a>    TheTransform <span class="ot">&lt;-</span> <span class="fu">gh_get_transformations</span>(previousGS[[<span class="dv">1</span>]], <span class="at">only.function =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb100-27"><a aria-label="27"></a>    TheTransformList <span class="ot">&lt;-</span> flowWorkspace<span class="sc">::</span><span class="fu">transformerList</span>(<span class="fu">names</span>(TheTransform), TheTransform)</span>
+<span id="cb100-28"><a aria-label="28"></a>    NewGatingSet <span class="ot">&lt;-</span> <span class="fu">transform</span>(NewGatingSet, TheTransformList)</span>
+<span id="cb100-29"><a aria-label="29"></a></span>
+<span id="cb100-30"><a aria-label="30"></a>    purrr<span class="sc">::</span><span class="fu">walk2</span>(<span class="at">.x =</span> NewGatingSet, <span class="at">.y =</span> Checks, <span class="at">.f =</span> WrappedInternal,</span>
+<span id="cb100-31"><a aria-label="31"></a>    <span class="at">theMethod=</span><span class="st">"flowAI"</span>)</span>
+<span id="cb100-32"><a aria-label="32"></a></span>
+<span id="cb100-33"><a aria-label="33"></a>    <span class="fu">return</span>(NewGatingSet)</span>
+<span id="cb100-34"><a aria-label="34"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -4411,47 +4435,47 @@ $P43    Original_ID        NA   9750.00         1      9750
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a aria-label="1"></a><span class="co">#' Orchestrates the addition of "Good' and "Bad" gates to a GatingSet based</span></span>
-<span id="cb94-2"><a aria-label="2"></a><span class="co">#'  on the PeacoQC or flowAI outputs</span></span>
-<span id="cb94-3"><a aria-label="3"></a><span class="co">#' </span></span>
-<span id="cb94-4"><a aria-label="4"></a><span class="co">#' @param x The iterated in cytoframe object</span></span>
-<span id="cb94-5"><a aria-label="5"></a><span class="co">#' @param y The PeacoQC output</span></span>
-<span id="cb94-6"><a aria-label="6"></a><span class="co">#' @param theMethod Whether the inputs are coming from "PeacoQC" or "flowAI"</span></span>
-<span id="cb94-7"><a aria-label="7"></a><span class="co">#' </span></span>
-<span id="cb94-8"><a aria-label="8"></a><span class="co">#' @importFrom flowWorkspace gh_pop_get_data gs_pop_add makeGate </span></span>
-<span id="cb94-9"><a aria-label="9"></a><span class="co">#'  gh_pop_set_indices</span></span>
-<span id="cb94-10"><a aria-label="10"></a><span class="co">#' @importFrom flowCore rectangleGate</span></span>
-<span id="cb94-11"><a aria-label="11"></a><span class="co">#' @importFrom stats setNames</span></span>
-<span id="cb94-12"><a aria-label="12"></a><span class="co">#' </span></span>
-<span id="cb94-13"><a aria-label="13"></a>WrappedInternal <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, theMethod){</span>
-<span id="cb94-14"><a aria-label="14"></a></span>
-<span id="cb94-15"><a aria-label="15"></a>    n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>))</span>
-<span id="cb94-16"><a aria-label="16"></a></span>
-<span id="cb94-17"><a aria-label="17"></a>    <span class="cf">if</span> (theMethod <span class="sc">==</span> <span class="st">"flowAI"</span>){</span>
-<span id="cb94-18"><a aria-label="18"></a>        bad <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
-<span id="cb94-19"><a aria-label="19"></a>        good <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">TRUE</span>, n)</span>
-<span id="cb94-20"><a aria-label="20"></a>        <span class="cf">if</span> (<span class="fu">length</span>(bad) <span class="sc">&gt;</span> <span class="dv">0</span>) good[bad] <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
-<span id="cb94-21"><a aria-label="21"></a>    } <span class="cf">else</span> <span class="cf">if</span> (theMethod <span class="sc">==</span> <span class="st">"PeacoQC"</span>) {</span>
-<span id="cb94-22"><a aria-label="22"></a>    </span>
-<span id="cb94-23"><a aria-label="23"></a>    good <span class="ot">&lt;-</span> <span class="fu">as.logical</span>(y<span class="sc">$</span>GoodCells)</span>
-<span id="cb94-24"><a aria-label="24"></a></span>
-<span id="cb94-25"><a aria-label="25"></a>    } <span class="cf">else</span> {<span class="fu">stop</span>(<span class="st">"Method Unknown"</span>)}</span>
-<span id="cb94-26"><a aria-label="26"></a></span>
-<span id="cb94-27"><a aria-label="27"></a>    <span class="fu">stopifnot</span>(<span class="fu">length</span>(good) <span class="sc">==</span> <span class="fu">nrow</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>)))</span>
-<span id="cb94-28"><a aria-label="28"></a>    chan <span class="ot">&lt;-</span> <span class="fu">colnames</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>))[<span class="dv">1</span>]</span>
-<span id="cb94-29"><a aria-label="29"></a>    makeGate <span class="ot">&lt;-</span> <span class="cf">function</span>(id){</span>
-<span id="cb94-30"><a aria-label="30"></a>        flowCore<span class="sc">::</span><span class="fu">rectangleGate</span>(<span class="at">filterId =</span> id,</span>
-<span id="cb94-31"><a aria-label="31"></a>            <span class="at">.gate =</span> <span class="fu">setNames</span>(<span class="fu">list</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="cn">Inf</span>)), chan))</span>
-<span id="cb94-32"><a aria-label="32"></a>    }</span>
-<span id="cb94-33"><a aria-label="33"></a></span>
-<span id="cb94-34"><a aria-label="34"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Good"</span>), <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Good"</span>)</span>
-<span id="cb94-35"><a aria-label="35"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Bad"</span>),  <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Bad"</span>)</span>
-<span id="cb94-36"><a aria-label="36"></a></span>
-<span id="cb94-37"><a aria-label="37"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Good"</span>, good)</span>
-<span id="cb94-38"><a aria-label="38"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Bad"</span>, <span class="sc">!</span>good)</span>
-<span id="cb94-39"><a aria-label="39"></a></span>
-<span id="cb94-40"><a aria-label="40"></a>    <span class="fu">invisible</span>(x)</span>
-<span id="cb94-41"><a aria-label="41"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a aria-label="1"></a><span class="co">#' Orchestrates the addition of "Good' and "Bad" gates to a GatingSet based</span></span>
+<span id="cb101-2"><a aria-label="2"></a><span class="co">#'  on the PeacoQC or flowAI outputs</span></span>
+<span id="cb101-3"><a aria-label="3"></a><span class="co">#' </span></span>
+<span id="cb101-4"><a aria-label="4"></a><span class="co">#' @param x The iterated in cytoframe object</span></span>
+<span id="cb101-5"><a aria-label="5"></a><span class="co">#' @param y The PeacoQC output</span></span>
+<span id="cb101-6"><a aria-label="6"></a><span class="co">#' @param theMethod Whether the inputs are coming from "PeacoQC" or "flowAI"</span></span>
+<span id="cb101-7"><a aria-label="7"></a><span class="co">#' </span></span>
+<span id="cb101-8"><a aria-label="8"></a><span class="co">#' @importFrom flowWorkspace gh_pop_get_data gs_pop_add makeGate </span></span>
+<span id="cb101-9"><a aria-label="9"></a><span class="co">#'  gh_pop_set_indices</span></span>
+<span id="cb101-10"><a aria-label="10"></a><span class="co">#' @importFrom flowCore rectangleGate</span></span>
+<span id="cb101-11"><a aria-label="11"></a><span class="co">#' @importFrom stats setNames</span></span>
+<span id="cb101-12"><a aria-label="12"></a><span class="co">#' </span></span>
+<span id="cb101-13"><a aria-label="13"></a>WrappedInternal <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, theMethod){</span>
+<span id="cb101-14"><a aria-label="14"></a></span>
+<span id="cb101-15"><a aria-label="15"></a>    n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>))</span>
+<span id="cb101-16"><a aria-label="16"></a></span>
+<span id="cb101-17"><a aria-label="17"></a>    <span class="cf">if</span> (theMethod <span class="sc">==</span> <span class="st">"flowAI"</span>){</span>
+<span id="cb101-18"><a aria-label="18"></a>        bad <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
+<span id="cb101-19"><a aria-label="19"></a>        good <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">TRUE</span>, n)</span>
+<span id="cb101-20"><a aria-label="20"></a>        <span class="cf">if</span> (<span class="fu">length</span>(bad) <span class="sc">&gt;</span> <span class="dv">0</span>) good[bad] <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb101-21"><a aria-label="21"></a>    } <span class="cf">else</span> <span class="cf">if</span> (theMethod <span class="sc">==</span> <span class="st">"PeacoQC"</span>) {</span>
+<span id="cb101-22"><a aria-label="22"></a>    </span>
+<span id="cb101-23"><a aria-label="23"></a>    good <span class="ot">&lt;-</span> <span class="fu">as.logical</span>(y<span class="sc">$</span>GoodCells)</span>
+<span id="cb101-24"><a aria-label="24"></a></span>
+<span id="cb101-25"><a aria-label="25"></a>    } <span class="cf">else</span> {<span class="fu">stop</span>(<span class="st">"Method Unknown"</span>)}</span>
+<span id="cb101-26"><a aria-label="26"></a></span>
+<span id="cb101-27"><a aria-label="27"></a>    <span class="fu">stopifnot</span>(<span class="fu">length</span>(good) <span class="sc">==</span> <span class="fu">nrow</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>)))</span>
+<span id="cb101-28"><a aria-label="28"></a>    chan <span class="ot">&lt;-</span> <span class="fu">colnames</span>(<span class="fu">gh_pop_get_data</span>(x, <span class="st">"root"</span>))[<span class="dv">1</span>]</span>
+<span id="cb101-29"><a aria-label="29"></a>    makeGate <span class="ot">&lt;-</span> <span class="cf">function</span>(id){</span>
+<span id="cb101-30"><a aria-label="30"></a>        flowCore<span class="sc">::</span><span class="fu">rectangleGate</span>(<span class="at">filterId =</span> id,</span>
+<span id="cb101-31"><a aria-label="31"></a>            <span class="at">.gate =</span> <span class="fu">setNames</span>(<span class="fu">list</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="cn">Inf</span>)), chan))</span>
+<span id="cb101-32"><a aria-label="32"></a>    }</span>
+<span id="cb101-33"><a aria-label="33"></a></span>
+<span id="cb101-34"><a aria-label="34"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Good"</span>), <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Good"</span>)</span>
+<span id="cb101-35"><a aria-label="35"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gs_pop_add</span>(x, <span class="at">gate =</span> <span class="fu">makeGate</span>(<span class="st">"Bad"</span>),  <span class="at">parent =</span> <span class="st">"root"</span>, <span class="at">name =</span> <span class="st">"Bad"</span>)</span>
+<span id="cb101-36"><a aria-label="36"></a></span>
+<span id="cb101-37"><a aria-label="37"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Good"</span>, good)</span>
+<span id="cb101-38"><a aria-label="38"></a>    flowWorkspace<span class="sc">::</span><span class="fu">gh_pop_set_indices</span>(x, <span class="st">"Bad"</span>, <span class="sc">!</span>good)</span>
+<span id="cb101-39"><a aria-label="39"></a></span>
+<span id="cb101-40"><a aria-label="40"></a>    <span class="fu">invisible</span>(x)</span>
+<span id="cb101-41"><a aria-label="41"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -4477,9 +4501,9 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">flowAI_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
-<span id="cb95-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere,</span>
-<span id="cb95-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">html_report=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a aria-label="1"></a>NewGatingSet <span class="ot">&lt;-</span> <span class="fu">flowAI_Wrapped</span>(<span class="at">fs=</span>FlowSet[<span class="dv">1</span>],</span>
+<span id="cb102-2"><a aria-label="2"></a> <span class="at">outpath=</span>StashHere,</span>
+<span id="cb102-3"><a aria-label="3"></a> <span class="at">previousGS =</span> TheGatingSet, <span class="at">html_report=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Quality control for the file: INF052_Ctrl_Antibody_Unmixed
 4.95% of anomalous cells detected in the flow rate check. 
@@ -4493,7 +4517,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a aria-label="1"></a><span class="fu">plot</span>(NewGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a aria-label="1"></a><span class="fu">plot</span>(NewGatingSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -4529,7 +4553,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a aria-label="1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a aria-label="1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -4561,7 +4585,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a aria-label="1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]], <span class="at">x=</span><span class="st">"BUV496-A"</span>, <span class="at">y=</span><span class="st">"BUV805-A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a aria-label="1"></a><span class="fu">GoodBadPlots</span>(NewGatingSet[[<span class="dv">1</span>]], <span class="at">x=</span><span class="st">"BUV496-A"</span>, <span class="at">y=</span><span class="st">"BUV805-A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -4678,7 +4702,7 @@ $P43    Original_ID        NA   9750.00         1      9750
 </section>
 <section class="slide level2">
 
-<p><a href="https://youtu.be/owHU2Dhx4l8?si=K7LXh_Lyn2MnLOa0">CytoBytes: Cleaning Up Your Cytometry Data with PeacoQC</a> has a short-form video on PeacoQC, with Wes Wilson doing his best Veronica Explains head tilts.</p>
+<p><a href="https://youtu.be/owHU2Dhx4l8?si=K7LXh_Lyn2MnLOa0">CytoBytes: Cleaning Up Your Cytometry Data with PeacoQC</a> has a short-form video on PeacoQC, with Wes Wilson doing his best Veronica Explains impression.</p>
 </section>
 <section class="slide level2">
 
