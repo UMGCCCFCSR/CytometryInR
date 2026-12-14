@@ -1,0 +1,566 @@
+---
+title: Solutions for week 13
+author: Jarkko Toivonen
+date: today
+format: 
+    html:
+        df-print: kable
+        embed-resources: true
+toc: true
+toc-depth: 5
+---
+
+::: {.callout-note collapse="true"}
+## View setup chunk output
+
+```{r}
+#| label: setup
+library(ggcyto)
+library(flowGate)
+library(flowWorkspace)
+library(Luciernaga)
+library(openCyto)
+library(magrittr)
+library(tidyr)
+library(tibble)
+library(purrr)
+library(dplyr)
+library(stringr)
+library(broom)
+library(lsa)
+library(glue)
+library(forcats)
+library(readr)
+library(patchwork)
+
+data_path <- file.path("data")
+result_path <- file.path("results")
+
+recompute <- FALSE
+```
+
+:::
+
+## Problem 1
+
+> We assembled “Dataset”, consisting of the three signature matrices. Use dplyr and stringr to filter for any “APC” fluorophore. Pass this smaller dataset through the various steps from today (visualize, cosine, UDS, kappa), saving images or taking screenshots as appropiate. Provide a summary blurb about the interactions you might encounter if you designed this “all-Red” panel.
+
+Read the bead data.
+
+```{r}
+BeadsPath <- list.files(data_path, pattern="BeadInitialSignature", full.names=TRUE)
+BeadData <- read.csv(BeadsPath, check.names=FALSE)
+BeadData <- BeadData %>% dplyr::filter(!str_detect(Fluorophore, "Unstained"))
+head(BeadData, 3)
+```
+
+Read the cell data.
+
+```{r}
+CellsPath <- list.files(data_path, pattern="CellInitialSignature", full.names=TRUE)
+CellsData <- read.csv(CellsPath, check.names=FALSE)
+CellsData <- CellsData |> dplyr::filter(!str_detect(Fluorophore, "Unstained"))
+head(CellsData, 3)
+```
+
+Get the reference data.
+
+```{r}
+OurFluorophores <- CellsData |> pull(Fluorophore)
+
+Data <- Luciernaga:::InstrumentReferences(64) |> dplyr::filter(Fluorophore %in% OurFluorophores) 
+
+ReferenceData <- Data |> select(-Instrument) |>
+      tidyr::pivot_wider(names_from="Detector", values_from="AdjustedY")
+
+head(ReferenceData, 3)
+```
+
+```{r}
+# Determine Peak Detectors for rearranging later
+PeakDetectors <- Data |> group_by(Fluorophore) |>
+      arrange(desc(AdjustedY)) |> slice(1) |> ungroup() |>
+      select(!c(Instrument, AdjustedY))
+
+PeakDetectors
+```
+
+```{r}
+DetectorOrder <- c("UV1", "UV2", "UV3", "UV4", "UV5", "UV6", "UV7", "UV8",
+               "UV9", "UV10", "UV11", "UV12", "UV13", "UV14", "UV15", "UV16",
+               "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8",
+               "V9", "V10", "V11","V12", "V13", "V14", "V15", "V16",
+               "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8",
+               "B9", "B10", "B11", "B12", "B13", "B14",
+               "YG1", "YG2", "YG3", "YG4", "YG5", "YG6", "YG7", "YG8", "YG9", "YG10",
+               "R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8")
+```
+
+```{r}
+PeakDetectors$Detector <- factor(PeakDetectors$Detector, levels=DetectorOrder)
+
+FluorophoreOrder <- PeakDetectors |> arrange(Detector) |>
+     unique() |> pull(Fluorophore)
+
+FluorophoreOrder
+```
+
+```{r}
+BeadData$Fluorophore <- factor(BeadData$Fluorophore, levels=FluorophoreOrder)
+BeadData <- BeadData |> arrange(Fluorophore)
+head(BeadData,3)
+```
+
+```{r}
+CellsData$Fluorophore <- factor(CellsData$Fluorophore, levels=FluorophoreOrder)
+CellsData <- CellsData |> arrange(Fluorophore)
+head(CellsData,3)
+```
+
+```{r}
+ReferenceData$Fluorophore <- factor(ReferenceData$Fluorophore, levels=FluorophoreOrder)
+ReferenceData <- ReferenceData |> arrange(Fluorophore)
+head(ReferenceData,3)
+```
+
+### Signature plots
+
+Bead signatures.
+
+```{r}
+BeadData2 <- BeadData |>
+      select(-c("name", "Antigen", "Type", "Detector", "Negative"))
+
+g <- VisualizeSignatures(data=BeadData2,
+ columnname="Fluorophore", Normalize = FALSE)
+filename <- file.path(result_path, glue("problem_1_bead_signatures.png"))
+ggsave(filename, g, units ="in", width = 10, height = 10)
+plotly::ggplotly(g)
+```
+
+Cell signatures.
+
+```{r}
+CellsData2 <- CellsData |>
+      select(-c("name", "Antigen", "Type", "Detector", "Negative"))
+
+g <- VisualizeSignatures(data=CellsData2,
+ columnname="Fluorophore", Normalize = FALSE)
+filename <- file.path(result_path, glue("problem_1_cell_signatures.png"))
+ggsave(filename, g, units ="in", width = 10, height = 10)
+plotly::ggplotly(g)
+```
+
+Reference signatures.
+
+```{r}
+g <- VisualizeSignatures(data=ReferenceData,
+ columnname="Fluorophore", Normalize = FALSE)
+filename <- file.path(result_path, glue("problem_1_reference_signatures.png"))
+ggsave(filename, g, units ="in", width = 10, height = 10)
+
+plotly::ggplotly(g)
+```
+
+Combine the three datasets into 'full_data' dataframe.
+
+```{r}
+BeadData2$Fluorophore <- paste0(BeadData2$Fluorophore, "_Beads")
+CellsData2$Fluorophore <- paste0(CellsData2$Fluorophore, "_Cells")
+ReferenceData$Fluorophore <- paste0(ReferenceData$Fluorophore, "_Reference")
+```
+
+```{r}
+colnames(ReferenceData)[2:ncol(ReferenceData)] <- paste0(colnames(ReferenceData)[2:ncol(ReferenceData)], "-A")
+full_data <- rbind(BeadData2, CellsData2, ReferenceData)
+```
+
+Take the APC fluorophores only.
+
+```{r}
+apc_data <- full_data %>% dplyr::filter(str_detect(Fluorophore, "APC"))
+```
+
+
+
+### Cosine
+
+
+
+```{r}
+#' Computes the cosine similarity matrix.
+#'
+#' @param data he data.frame object with the character column 'Fluorophore' specifying the fluorophore name.
+#'
+#' @returns A square matrix.
+#' @export
+#'
+#' @examples
+CosineCalculation <- function(data){
+     Names <- data |> select(!where(is.numeric))
+     Numbers <- data |> select(where(is.numeric))
+     NumbersTransposed <- t(Numbers)
+
+     TheNames <- Names |> pull(Fluorophore)
+     rownames(NumbersTransposed) <- NULL
+     colnames(NumbersTransposed) <- TheNames
+
+     CosineValues <- cosine(NumbersTransposed)
+     CosineValues <- round(CosineValues, 3)
+     return(CosineValues)
+}
+```
+
+```{r}
+#' Reorders the matrix rows and columns according to the cosine distance
+#'
+#' @param CosineMatrix 
+#'
+#' @returns
+#' @export
+#'
+#' @examples
+ReorderedCosine <- function(CosineMatrix){
+  Day <- as.dist((1-CosineMatrix)/2)
+  Night <- hclust(Day)
+  Twilight <- CosineMatrix[Night$order, Night$order]
+}
+```
+
+```{r}
+apc_cosines <- CosineCalculation(data=apc_data)
+```
+
+
+```{r}
+cosines_to_long_form <- function(cosines) {
+      cosines |> 
+            ReorderedCosine() |> 
+            data.frame(check.names=FALSE) |> 
+            tibble::rownames_to_column("Fluorophore1") |> 
+            tidyr::pivot_longer(-Fluorophore1,
+            names_to = "Fluorophore2", values_to = "Value")
+}
+```
+
+
+```{r}
+apc_cosines_long <- cosines_to_long_form(apc_cosines)
+```
+
+```{r}
+plot_cosines <- function(df) {
+      Plot <- ggplot(df, aes(Fluorophore1, Fluorophore2, fill = Value)) +
+      geom_tile(color = "white") +
+      scale_fill_gradient(low = "lightblue", high = "orange", limit = c(0,1),
+                        space = "Lab", name="Cosine") +
+      theme_bw() + 
+      geom_text(aes(label = round(Value, 2)), color = "black", size = 2) +
+      coord_fixed(ratio = 1) +
+      theme(axis.title.x = element_blank(), axis.title.y = element_blank(),
+            panel.grid.major = element_blank(), panel.border = element_blank(),
+            panel.background = element_blank(), axis.ticks = element_blank(),
+            legend.direction = "vertical",
+            axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1, size = 6),
+            axis.text.y = element_text(size = 6),
+            legend.key.size = unit(0.4, "cm"))
+      Plot
+}
+```
+
+
+```{r}
+Plot <- plot_cosines(apc_cosines_long)
+filename <- file.path(result_path, glue("problem_1_cosines.png"))
+ggsave(filename, g, units ="in", width = 10, height = 10)
+```
+
+```{r}
+plotly::ggplotly(Plot)
+```
+
+### UDS
+
+Compute the unmixing-dependent spread matrix.
+
+```{r}
+#' Compute the unmixing-dependent spread matrix
+#'
+#' @param cosines A square numeric matrix.
+#'
+#' @returns A dataframe with columns row, col, and value.
+#' @export
+#'
+#' @examples
+uds <- function(cosines) {
+      Similarity <- cosines
+      TheseFluorophores <- rownames(Similarity)
+      TheSQRT <- Similarity %>%
+            MASS::ginv() %>%     # take pseudo-inverse
+            abs() %>%
+            sqrt()
+      rownames(TheSQRT) <- TheseFluorophores   # restore the row and colnames that taking pseudoinverse removed
+      colnames(TheSQRT) <- TheseFluorophores
+      Hotspots <- round(TheSQRT, 2)
+      ReturnTri <- Hotspots %>%
+            `[<-`(upper.tri(.), NA) %>%          # set upper triangle to NA
+            as_tibble(rownames = "Fluorophore")  # row names to column names "Fluorophore"
+      # write.csv(ReturnTri, "UnmixingDependentHotspot.csv", row.names=FALSE)
+      Longer <- ReturnTri |>
+            rename(row = Fluorophore) %>%
+            pivot_longer(cols = -row, names_to = "col",
+                  values_to = "value") |>
+            mutate(row = factor(row, levels=rev(TheseFluorophores)),
+                   col = factor(col,
+                        levels = TheseFluorophores)) |>
+            filter(!is.na(value)) |> arrange(row)
+      Longer
+}
+```
+
+
+
+```{r}
+Longer2 <- uds(apc_cosines)
+```
+
+
+
+```{r}
+#' Form the unmixing-dependent spread matrix
+#'
+#' @param data A dataframe with columns row, col, and value.
+#' @param base_size A numeric value specifying the ggplot theme base size.
+#'
+#' @returns A ggplot object
+#' @export
+#'
+#' @examples
+plot_uds <- function(data, base_size = 12) {
+  Plot <- data %>%
+     ggplot(aes(x = col, y = row, fill = value)) +
+     geom_tile(color = "white", linewidth = 0.3) +
+     geom_text(aes(label = round(value, 1)), 
+      color = ifelse(data$value > max(data$value)/2, "white", "black"),
+          size = 3, fontface = "bold") +
+     scale_fill_gradient(low = "white",high = "red2",
+          na.value = "white", name="Hotspot") +
+     scale_x_discrete(position = "bottom") + labs(x = NULL, y = NULL) +
+     coord_fixed() + theme_minimal(base_size = base_size) +
+     theme(panel.grid = element_blank(),legend.position = "right",
+     axis.text.x = element_text(angle = 45,hjust = 1,vjust = 1,),
+     axis.text.y = element_text(hjust = 1))
+  Plot
+}
+```
+
+Beads, cells and references together:
+
+
+```{r}
+g <- Longer2 %>% 
+      plot_uds()
+filename <- file.path(result_path, glue("problem_1_UnmixingDependentSpreadMatrix.png"))
+ggsave(filename, g, units ="in", width = 10, height = 10)
+g
+```
+
+Just beads.
+
+```{r}
+s <- "Beads"
+suffix <- glue("_{s}$")
+g <- Longer2 %>% 
+      filter(str_ends(row, s), str_ends(col, s)) %>%
+      mutate(across(c(row, col), \(x) { fct_relabel(x, \(y) { str_remove(y, suffix) } ) } )) %>%
+      plot_uds() +
+      labs(title = s)
+filename <- file.path(result_path, glue("problem_1_UnmixingDependentSpreadMatrix_{s}.png"))
+ggsave(filename, g, units ="in", width = 10, height = 10)
+g
+```
+
+Just cells.
+
+```{r}
+s <- "Cells"
+suffix <- glue("_{s}$")
+g <- Longer2 %>% 
+      filter(str_ends(row, s), str_ends(col, s)) %>% 
+      mutate(across(c(row, col), \(x) { fct_relabel(x, \(y) { str_remove(y, suffix) } ) } )) %>%
+      plot_uds() +
+      labs(title = s)
+filename <- file.path(result_path, glue("problem_1_UnmixingDependentSpreadMatrix_{s}.png"))
+ggsave(filename, g, units ="in", width = 10, height = 10)
+g
+```
+
+Just references.
+
+```{r}
+s <- "Reference"
+suffix <- glue("_{s}$")
+g <- Longer2 %>% 
+      filter(str_ends(row, s), str_ends(col, s)) %>%
+      mutate(across(c(row, col), \(x) { fct_relabel(x, \(y) { str_remove(y, suffix) } ) } )) %>%
+      plot_uds() +
+      labs(title = s)
+filename <- file.path(result_path, glue("problem_1_UnmixingDependentSpreadMatrix_{s}.png"))
+ggsave(filename, g, units ="in", width = 10, height = 10)
+g
+```
+
+### Kappa
+
+Compute kappa for reference, bead and cell data.
+
+```{r}
+Reference_kappa <- ReferenceData |> select(where(is.numeric)) |> as.matrix() %>% kappa(exact=TRUE)
+Beads_kappa <- BeadData2 |> select(where(is.numeric)) |> as.matrix() %>% kappa(exact=TRUE)
+Cells_kappa <- CellsData2 |> select(where(is.numeric)) |> as.matrix() %>% kappa(exact=TRUE)
+tibble(Reference = Reference_kappa, Beads = Beads_kappa, Cells = Cells_kappa)
+```
+
+Cell data has higher kappa maybe due to autofluorescence.
+
+The UDS matrix for the beads show interactions between APC-Fire 750 and APC-R700, and between
+APC-Fire 810 and other fluorophores.
+
+## Problem 2
+
+> Randomly subset the rows of Reference matrix into 4 smaller matrices, consisting of the same number of fluorophores (just with different fluorophores). Pass each through kappa() and see how the rank value changes. Summarize/Elaborate on your findings as a short blurb, does the value track with fluorophore overlap present?
+
+https://en.wikipedia.org/wiki/Condition_number
+
+"the condition number associated with the linear equation Ax = b gives a bound on how inaccurate the solution x will be after approximation. Note that this is before the effects of round-off error are taken into account; conditioning is a property of the matrix, not the algorithm or floating-point accuracy of the computer used to solve the corresponding system."
+
+"the higher the number, the more likely any little bit of variance is going to cause additional spread and additional issues."
+
+Form the four smaller matrices with k fluorophores in each and compute the kappas.
+
+```{r}
+n <- nrow(ReferenceData)
+k <- 4   # number of fluorophores per group
+set.seed(12)
+indices <- sample.int(n, 4*k, replace = FALSE)
+group_indices <- split(indices, rep(1:4, each=k))  # split the selected indices into four groups
+# Subset the Reference matrix. groups is a list of four dataframes
+groups <- group_indices %>% map(\(is) { ReferenceData %>% slice(is) } )
+# Compute kappas
+kappas <- groups %>%
+      map_dbl(\(df) { df %>% select(where(is.numeric)) %>% as.matrix() %>% kappa(exact=TRUE) })
+kappas
+```
+
+```{r}
+#' Computes a plot of fluorophore signatures
+#'
+#' @param data A dataframe with 'Fluorophore' column specifying the fluorophore name
+#' @param i An integer specifying the index of the group 
+#' @param kappas A numeric vector of four kappas
+#'
+#' @returns A ggplot object
+#' @export
+#'
+#' @examples
+helper <- function(data, i, kappas) {
+      label <- glue("Group {i}, {nrow(data)} fluorophores, kappa {round(kappas[i], 2)}")
+      VisualizeSignatures(
+        data=data %>% mutate(Fluorophore = str_remove(Fluorophore, "_Reference")),
+        columnname="Fluorophore", Normalize = FALSE) +
+      labs(title = label)
+}
+plots <- imap(groups, \(g, i) helper(g, i, kappas))
+g <- plots[[1]] + plots[[2]] + plots[[3]] + plots[[4]]
+filename <- file.path(result_path, "problem_2.png")
+ggsave(filename, g, units ="in", width = 10, height = 10)
+g
+```
+
+Seems plausible that group two has most overlap and highest kappa.
+
+## Problem 3
+
+> In our unmixing-dependent spread (UDS) hotspot, we used only our panel fluorophores as inputs. But what if you wanted to evaluate spread for this panel if 1 or 2 autofluorescences signatures were present? Retrieve the unstained signature(s) from ‘Week 12’, and modify/re-run the cosine and unmixing-dependent spread matrices. After saving the plots as images or taking screenshots, briefly summarize what fluorophores would have been most impacted had you originally also accounted for autofluorescences.
+
+Read signatures.
+
+
+```{r}
+signature_files <- list.files(data_path, pattern="signature_", full.names=TRUE)
+signatures <- map(signature_files, read_tsv)
+names(signatures) <- paste0("ExternalNegativeSignature", 1:3)
+```
+
+Plot signatures.
+
+```{r}
+g <- signatures %>% 
+      bind_rows(.id = "Fluorophore") %>%
+      VisualizeSignatures(data=., columnname="Fluorophore", Normalize = FALSE)
+
+plotly::ggplotly(g)
+```
+
+Normalize signatures.
+
+```{r}
+row_max <- function(df) do.call(pmax, df)
+normalize_rows <- function(df) df / row_max(df)
+normalized_unstained_signatures <- map(signatures, normalize_rows) %>%
+      bind_rows(.id = "Fluorophore")
+```
+
+Add the first unstained signature to the earlier data.
+
+```{r}
+augmented_data <- bind_rows(apc_data, normalized_unstained_signatures[1:2,])
+```
+
+### Cosines
+
+Compute cosines.
+
+
+```{r}
+augmented_cosines <- CosineCalculation(augmented_data)
+```
+
+Plot cosines.
+
+```{r}
+g1 <- apc_data %>%
+      CosineCalculation() %>% 
+      cosines_to_long_form() %>%
+      plot_cosines() + labs(title = "Original")
+g2 <- augmented_cosines %>% 
+      cosines_to_long_form() %>%
+      plot_cosines() + labs(title = "Augmented")
+g <- g1 + g2
+filename <- file.path(result_path, "problem_3_cosines.png")
+ggsave(filename, g, units ="in", width = 10, height = 10)
+g
+```
+
+APC-Fire 750_Cells and APC-Fire 810_Cells seem to be most similar to the added
+fluorophores.
+
+### UDS
+
+Plot unmixing-dependent spread matrices
+
+```{r}
+g1 <- apc_data %>%
+      CosineCalculation() %>% 
+      uds() %>%
+      plot_uds(base_size = 8)  + labs(title = "Original")
+g2 <- augmented_cosines %>%
+      uds() %>%
+      plot_uds(base_size = 8) + labs(title = "Augmented")
+g <- g1 + g2 + plot_layout(guides = "collect")
+filename <- file.path(result_path, "problem_3_uds.png")
+ggsave(filename, g, units ="in", width = 10, height = 6)
+g
+```
+
+Looks like APC_Cells and APC_Beads are most affected.
