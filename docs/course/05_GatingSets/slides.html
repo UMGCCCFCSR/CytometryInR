@@ -670,7 +670,7 @@ attr(,"package")
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">str</span>(flowSet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Formal class 'flowSet' [package "flowCore"] with 2 slots
-  ..@ frames   :&lt;environment: 0x5644369ea6c8&gt; 
+  ..@ frames   :&lt;environment: 0x55b5519a6c78&gt; 
   ..@ phenoData:Formal class 'AnnotatedDataFrame' [package "Biobase"] with 4 slots
   .. .. ..@ varMetadata      :'data.frame': 1 obs. of  1 variable:
   .. .. .. ..$ labelDescription: chr "Name"
@@ -846,7 +846,7 @@ attr(,"package")
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">mem_used</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>159.61 MB</code></pre>
+<pre><code>146.99 MB</code></pre>
 </div>
 </div>
 </div>
@@ -1102,7 +1102,7 @@ attr(,"package")
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a><span class="fu">str</span>(cytoframe)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Formal class 'cytoframe' [package "flowWorkspace"] with 5 slots
-  ..@ pointer    :&lt;externalptr&gt; 
+  ..@ pointer    :&lt;pointer: 0x55b55bddd4c0&gt; 
   ..@ use.exprs  : logi TRUE
   ..@ exprs      : num[0 , 0 ] 
   ..@ parameters :Formal class 'AnnotatedDataFrame' [package "Biobase"] with 4 slots
@@ -1132,8 +1132,8 @@ attr(,"package")
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="fu">str</span>(cytoset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Formal class 'cytoset' [package "flowWorkspace"] with 3 slots
-  ..@ pointer  :&lt;externalptr&gt; 
-  ..@ frames   :&lt;environment: 0x5644394789e0&gt; 
+  ..@ pointer  :&lt;pointer: 0x55b56e9505d0&gt; 
+  ..@ frames   :&lt;environment: 0x55b559cc80e8&gt; 
   ..@ phenoData:Formal class 'AnnotatedDataFrame' [package "Biobase"] with 4 slots
   .. .. ..@ varMetadata      :'data.frame': 0 obs. of  1 variable:
   .. .. .. ..$ labelDescription: chr(0) 
@@ -1306,7 +1306,7 @@ attr(,"package")
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a>ConvertedToCytoframe <span class="ot">&lt;-</span> <span class="fu">flowFrame_to_cytoframe</span>(flowFrame)</span>
 <span id="cb59-2"><a aria-label="2"></a>ConvertedToCytoframe</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>cytoframe object 'file53a066f5f67'
+<pre><code>cytoframe object 'file49d8416d4858'
 with 10000 cells and 43 observables:
                name      desc       range  minRange    maxRange
 $P1            Time        NA     878.809         0     878.809
@@ -1958,7 +1958,7 @@ attr(,"package")
 <span id="cb103-5"><a aria-label="5"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   user  system elapsed 
-  0.565   0.004   0.569 </code></pre>
+  0.576   0.008   0.585 </code></pre>
 </div>
 </div>
 </div>
@@ -1998,7 +1998,7 @@ attr(,"package")
 <pre><code># A tibble: 1 × 6
   expression                             min median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt;                           &lt;bch&gt; &lt;bch:&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 Test &lt;- flowjo_to_gatingset(ws = ws… 561ms  573ms      1.75    13.3KB        0</code></pre>
+1 Test &lt;- flowjo_to_gatingset(ws = ws… 571ms  585ms      1.67    13.3KB        0</code></pre>
 </div>
 </div>
 </div>
@@ -2257,229 +2257,9 @@ attr(,"package")
 </section>
 <section class="slide level2">
 
-<div class="callout callout-important callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Important</strong></p>
-</div>
-<div class="callout-content">
-<p>As is the case with most free open-source software (<a href="https://en.wikipedia.org/wiki/Free_and_open-source_software">FOSS</a>), R packages will change over time as their developers add new features, make improvements, or alter internal functions to speed things up.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-important callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Important</strong></p>
-</div>
-<div class="callout-content">
-<p>ggplot2 recently had a major <a href="../../course/01_InstallingRPackages/index.html#installing-specific-package-versions">version</a> change, with <a href="https://tidyverse.org/blog/2025/09/ggplot2-4-0-0/">significant</a> internal changes occuring. As a consequence of these changes, <code>ggcyto</code> functions that relied on the old <code>ggplot2</code> functions <a href="https://github.com/RGLab/ggcyto/pull/103">broke</a> and had to be <a href="https://github.com/RGLab/ggcyto/pull/110">updated</a>.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-important callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Important</strong></p>
-</div>
-<div class="callout-content">
-<p>Any updates to CRAN packages are reflected immediately. By contrast, Bioconductor is on a twice yearly <a href="https://www.bioconductor.org/developers/release-schedule/">release cycle</a>, so to take advantage of the <code>ggcyto</code> “fixes” that allow it to interact with the new version of <code>ggplot2</code>, we will need to make sure we have the “developmental” version installed.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="packageversion">packageVersion</h3>
-<div class="fragment">
-<div title=".">
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>.</strong></p>
-</div>
-<div class="callout-content">
-<p>Let’s start off by checking what version of both the <code>ggplot2</code> and <code>ggcyto</code> packages you currently have installed on your computer.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb117"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb117-1"><a aria-label="1"></a><span class="fu">packageVersion</span>(<span class="st">"ggplot2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] '4.0.3'</code></pre>
-</div>
-</div>
-</div>
-<div class="fragment">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a aria-label="1"></a><span class="fu">packageVersion</span>(<span class="st">"ggcyto"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] '1.39.4'</code></pre>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="fragment">
-<div title=".">
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>.</strong></p>
-</div>
-<div class="callout-content">
-<p>If you were able to retrieve the following package versions (or greater”) for <code>ggplot2</code> and <code>ggcyto</code>, you should be all set and can skip the subsequent reinstallation steps.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-
-<img data-src="images/20_PackageVersion.png" class="r-stretch"></section>
-<section class="slide level2">
-
-<div class="fragment">
-<div title=".">
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>.</strong></p>
-</div>
-<div class="callout-content">
-<p>If you however found you have the older package versions (ex. ggplot2 3.5.2 or ggcyto 1.37.1) currently installed, you will likely encounter errors when trying to run the functions to plot your data below (since the changes are not fully <a href="https://en.wikipedia.org/wiki/Backward_compatibility">backward-compatible</a> with older versions).</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="remove.packages">remove.packages</h3>
-<div class="fragment">
-<div title=".">
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>.</strong></p>
-</div>
-<div class="callout-content">
-<p>Since <code>ggcyto</code> has a hard-coded dependency on ggplot2, if you have the older versions, I would recommend uninstaling both first, using the <code>remove.packages()</code> function.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="fragment">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a aria-label="1"></a><span class="fu">remove.packages</span>(<span class="st">"ggplot2"</span>)</span>
-<span id="cb121-2"><a aria-label="2"></a><span class="fu">remove.packages</span>(<span class="st">"ggcyto"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="fragment">
-<div title=".">
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>.</strong></p>
-</div>
-<div class="callout-content">
-<p>Once this is done, I recommend exiting and then reopening Positron. This will ensure all currently-loaded R packages are unattached from the environment. However, you will loose all your environmental variables, so will need to reload them to get back to this point. If you are working with code chunks inside a Quarto Markdown File (.qmd), you can quickly accomplish this by scrolling down to the point of the document where you left off, and selecting the “Run Above” option showin on the code chunk.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-
-<img data-src="images/RunAbove.png" class="r-stretch"></section>
-<section class="slide level2">
-
-<h3 id="installing-correct-versions">Installing correct versions</h3>
-<div class="fragment">
-<div title=".">
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>.</strong></p>
-</div>
-<div class="callout-content">
-<p>To reinstall <code>ggplot2</code>, you just need to install again from CRAN (as with it’s <a href="https://cran.r-project.org/web/packages/policies.html">rolling-release</a> model any changes the developers make become immediately available to everyone)</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="fragment">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"ggplot2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div class="fragment">
-<div title=".">
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>.</strong></p>
-</div>
-<div class="callout-content">
-<p>If you need to reinstall <code>ggcyto</code>, because of Bioconductor’s twice yearly <a href="https://www.bioconductor.org/developers/release-schedule/">release cycle</a>, you will need to install the “developmental” version to take advantage of the fixes. Since this is for a one-off package, the easiest installation approach if to go via the <a href="../../course/01_InstallingRPackages/index.html#install-from-github">GitHub</a> using the <code>remotes</code> package’s <code>install_github()</code></p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="fragment">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a aria-label="1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"RGLab/ggcyto"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb117"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb117-1"><a aria-label="1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"ggcyto"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2504,8 +2284,8 @@ attr(,"package")
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb124-2"><a aria-label="2"></a><span class="fu">library</span>(ggcyto)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb118-2"><a aria-label="2"></a><span class="fu">library</span>(ggcyto)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2530,7 +2310,7 @@ attr(,"package")
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb125-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"root"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"FSC-A"</span>, <span class="at">y=</span><span class="st">"SSC-A"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"root"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"FSC-A"</span>, <span class="at">y=</span><span class="st">"SSC-A"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2572,7 +2352,7 @@ attr(,"package")
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb126-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"CD4+"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"FSC-A"</span>, <span class="at">y=</span><span class="st">"SSC-A"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"CD4+"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"FSC-A"</span>, <span class="at">y=</span><span class="st">"SSC-A"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -2634,11 +2414,11 @@ attr(,"package")
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb127"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb127-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"CD4+"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"FSC-A"</span>, <span class="at">y=</span><span class="st">"SSC-A"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"CD4+"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"FSC-A"</span>, <span class="at">y=</span><span class="st">"SSC-A"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_files/figure-revealjs/unnamed-chunk-66-1.png" width="960"></p>
+<p><img data-src="slides_files/figure-revealjs/unnamed-chunk-62-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2666,11 +2446,11 @@ attr(,"package")
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"CD8+"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"IFNg"</span>, <span class="at">y=</span><span class="st">"TNFa"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"CD8+"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"IFNg"</span>, <span class="at">y=</span><span class="st">"TNFa"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_files/figure-revealjs/unnamed-chunk-67-1.png" width="960"></p>
+<p><img data-src="slides_files/figure-revealjs/unnamed-chunk-63-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2698,11 +2478,11 @@ attr(,"package")
 </div>
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb129"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb129-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"CD8+"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"BV750-A"</span>, <span class="at">y=</span><span class="st">"PE-Dazzle594-A"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">1</span>], <span class="at">subset=</span><span class="st">"CD8+"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"BV750-A"</span>, <span class="at">y=</span><span class="st">"PE-Dazzle594-A"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_files/figure-revealjs/unnamed-chunk-68-1.png" width="960"></p>
+<p><img data-src="slides_files/figure-revealjs/unnamed-chunk-64-1.png" width="960"></p>
 </figure>
 </div>
 </div>
@@ -2713,11 +2493,11 @@ attr(,"package")
 
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb130-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">6</span>], <span class="at">subset=</span><span class="st">"Tcells"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"CD4"</span>, <span class="at">y=</span><span class="st">"CD8"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a aria-label="1"></a><span class="fu">ggcyto</span>(gs[<span class="dv">6</span>], <span class="at">subset=</span><span class="st">"Tcells"</span>, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">"CD4"</span>, <span class="at">y=</span><span class="st">"CD8"</span>)) <span class="sc">+</span> <span class="fu">geom_hex</span>(<span class="at">bins=</span><span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_files/figure-revealjs/unnamed-chunk-69-1.png" width="960"></p>
+<p><img data-src="slides_files/figure-revealjs/unnamed-chunk-65-1.png" width="960"></p>
 </figure>
 </div>
 </div>
