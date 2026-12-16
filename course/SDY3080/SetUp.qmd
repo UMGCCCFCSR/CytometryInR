@@ -58,28 +58,21 @@ When opening for the first time, you will typically only have a couple items rel
 
 ## Updating flowGate and Luciernaga
 
-As you may recall, during [Week 08](/course/08_WaysToGate/index.qmd) we explored how to use both the `flowGate` and `openCyto` packages to implement manual and automated gates. While using `flowGate()`'s Shiny app was quite helpful, we struggled with limited options in order to be able to adjust gates specifically for individual specimens, requiring the need to delete the entire gate and try again. 
+Before proceeding, make sure you have the most recent version of flowGate and Luciernaga installed. Let's check via `packageVersion()` to ensure we have at least the following versions installed. 
 
-Since the `flowGate` package is open-source, I ended up writing [several additional functions](https://github.com/NKInstinct/flowGate/pull/12/changes) that allow for the adjustment of gate placement for individual specimens while leaving the same gate for the other specimens in place. I submitted these changes to the Andrew Wight, the [package maintainer](https://github.com/NKInstinct), who has merged them into the `flowGate`'s devel branch. 
+```{r}
+packageVersion("flowGate") # Needs to be 1.14.0 or above
+packageVersion("Luciernaga") # Needs to be 0.99.13 or above
+```
 
-With the twice-yearly release cycle, this means they will roll into the regular [Bioconductor version](https://bioconductor.posit.co/packages/devel/bioc/html/flowGate.html) of `flowGate` in the next major release. 
+If not, lets proceed to reinstall. 
 
-In the meanwhile, it is probably easiest to simply install `flowGate` via GitHub to take advantage of these new functions. As always, it is easier if you first remove the R package, close and reopen Positron, then install the new version. 
 
 ```{r}
 #| eval: FALSE
 
-# Remove existing installation
-remove.packages("flowGate")
-
-# Install the new version
-remotes::install_github("NKInstinct/flowGate") # If non-functional, try the class fork at "DavidRach/flowGate"
-```
-
-The version containing both the ggplot2/ggcyto bug fixes as well as the new gating functions should be any version starting at/after 1.31.1
-
-```{r}
-packageVersion("flowGate")
+BiocManager::install("NKInstinct/flowGate") 
+remotes::install_github("DavidRach/Luciernaga")
 ```
 
 ## Initial Setup
